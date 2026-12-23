@@ -11,7 +11,7 @@ h1{font-size:${ar ? 56 : 54}px!important}.lab{font-size:${ar ? 22 : 16}px!import
 p.s{font-size:27px;color:var(--sub);margin-top:26px}img{width:430px;height:502px;object-fit:cover;object-position:50% 20%;border-radius:12px;border:1px solid var(--line)}</style>
 <body><div><p class="lab">${ar ? 'كامل نبيل · رئيس المنتج في عوائد' : 'Kamel Nabil · Head of Product, Awaed'}</p>
 <h1>${ar ? 'آخذ المنتجات من نسختها الأولى إلى نموٍّ حقيقي.' : 'I take products from first version to real growth.'}</h1>
-<p class="s">${ar ? '22 منتجًا في 8 مجالات' : '22 products across 8 domains'}</p></div><img src="/assets/kamel-1000.webp"></body></html>`;
+<p class="s">${ar ? '25 منتجًا، من الاستكشاف إلى الإطلاق' : '25 products, from discovery to launch'}</p></div><img src="/assets/kamel-1000.webp"></body></html>`;
 
 (async () => {
   const server = http.createServer((req, res) => {

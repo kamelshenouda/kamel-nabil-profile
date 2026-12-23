@@ -189,7 +189,7 @@ def products():
 STRENGTHS = [
     ('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>', ('Product builder', 'باني منتجات'),
      ('I’ve built products across wealth-tech, fintech, logistics, edtech, SaaS, e-commerce, bots and AI-powered features.', 'بنيت منتجات في تقنية الثروات والتقنية المالية واللوجستية والتعليمية وSaaS والتجارة الإلكترونية والروبوتات والذكاء الاصطناعي.'),
-     '22', ('products across 8 domains', 'منتجًا في 8 مجالات')),
+     '25', ('products, from discovery to launch', 'منتجًا، من الاستكشاف إلى الإطلاق')),
     ('<path d="M4 17c4 0 4-10 8-10s4 6 8 6"/><path d="M17 10l3 3-3 3"/>', ('Design craft', 'إتقان التصميم'),
      ('I obsess over frictionless UX and end-to-end journeys. I’ve seen that truly seamless experiences are what unlock product-led growth.', 'أهتم بشدة بتجربة بلا تعقيد وبالرحلة من بدايتها إلى نهايتها. رأيت أن التجارب السلسة حقًا هي ما يطلق النمو المدفوع بالمنتج.'),
      '3 → 4.9', ('TeacherKit’s App Store rating', 'تقييم TeacherKit على App Store')),
@@ -226,22 +226,22 @@ def home():
     p = ('', '/ar')[AR]
     arrow = '<em>→</em>'
     title = t(('Kamel Nabil: Head of Product', 'كامل نبيل: رئيس المنتج'))
-    desc = t(('Head of Product at Awaed. 19+ years in software, 12 in product, 22 products across 8 domains, from wealth-tech to SaaS.',
-              'رئيس المنتج في عوائد. أكثر من 19 عامًا في البرمجيات، منها 12 في إدارة المنتجات، و22 منتجًا في 8 مجالات.'))
+    desc = t(('Head of Product at Awaed. 19+ years in software, 12 in product, 25 products from discovery to launch, across 8 domains.',
+              'رئيس المنتج في عوائد. أكثر من 19 عامًا في البرمجيات، منها 12 في إدارة المنتجات، و25 منتجًا من الاستكشاف إلى الإطلاق في 8 مجالات.'))
     h = head(title, desc, p + '/', ('/ar/', '/')[AR], ('og.jpg', 'og-ar.jpg')[AR]) + nav(True, ('/ar/', '/')[AR])
     h += f'''<main id="main">
 <section class="hero wrap">
 <div>
 <p class="lab rv">{t(('Head of Product at Awaed', 'رئيس المنتج في عوائد'))}</p>
 <h1 class="rv" style="--d:90ms">{t(('I take products from first version to real growth.', 'آخذ المنتجات من نسختها الأولى إلى نموٍّ حقيقي.'))}</h1>
-<p class="lead rv" style="--d:180ms">{t(("I’m <strong>Kamel Nabil</strong>, a product builder with 19+ years in software, 12 of them in product, and 22 products across 8 domains. I started in quality engineering, so I still look for what breaks first.",
-  'أنا <strong>كامل نبيل</strong>، باني منتجات بخبرة تتجاوز 19 عامًا في البرمجيات، منها 12 في إدارة المنتجات، و22 منتجًا في 8 مجالات. بدأت في هندسة الجودة، وما زلت أبحث أولًا عمّا قد يتعطل.'))}</p>
+<p class="lead rv" style="--d:180ms">{t(("I’m <strong>Kamel Nabil</strong>, a product builder with 19+ years in software, 12 of them in product. I’ve worked on 25 products, from discovery to launch, across 8 domains. I started in quality engineering, so I still look for what breaks first.",
+  'أنا <strong>كامل نبيل</strong>، باني منتجات بخبرة تتجاوز 19 عامًا في البرمجيات، منها 12 في إدارة المنتجات، و25 منتجًا من الاستكشاف إلى الإطلاق في 8 مجالات. بدأت في هندسة الجودة، وما زلت أبحث أولًا عمّا قد يتعطل.'))}</p>
 <div class="btns rv" style="--d:270ms"><a class="btn solid" href="#work">{t(('See the work', 'شاهد الأعمال'))}</a><a class="btn" href="#contact">{t(('Get in touch', 'تواصل معي'))}</a></div>
 </div>
 <div class="stage rv" style="--d:180ms">
 <div class="portrait"><img src="/assets/kamel-1000.webp" srcset="/assets/kamel-560.webp 560w,/assets/kamel-1000.webp 1000w" sizes="(max-width:900px) 90vw,480px" width="1000" height="1000" decoding="async" fetchpriority="high" alt="{t(('Portrait of Kamel Nabil', 'صورة كامل نبيل'))}"></div>
-<div class="float a"><span class="small">{t(('Sllr sales growth in 2.5 years', 'نمو مبيعات Sllr في عامين ونصف'))}</span>{n('25×', 'up-count')}<div class="mini" aria-hidden="true"><i></i><i></i></div></div>
-<div class="float b"><div lang="{('ar', 'en')[AR]}" dir="{('rtl', 'ltr')[AR]}">{n('22', 'up-count')}<span class="small" style="font-family:{('Cairo', 'Montserrat')[AR]},sans-serif">{('منتجًا في 8 مجالات', 'products, 8 domains')[AR]}</span></div></div>
+<div class="float a"><span class="small">{t(('Sllr active stores, up from 73', 'متاجر Sllr النشطة، بعد 73'))}</span>{n('1,004', 'up-count')}<div class="mini" aria-hidden="true"><i></i><i></i></div></div>
+<div class="float b"><div lang="{('ar', 'en')[AR]}" dir="{('rtl', 'ltr')[AR]}">{n('25', 'up-count')}<span class="small" style="font-family:{('Cairo', 'Montserrat')[AR]},sans-serif">{('منتجًا، من الاستكشاف إلى الإطلاق', 'products, from discovery to launch')[AR]}</span></div></div>
 </div>
 </section>
 
@@ -342,8 +342,8 @@ def home():
 
     h += f'<section class="sec wrap" id="how"><h2 class="rv">{t(("What I bring to a team", "ما أضيفه إلى الفريق"))}</h2><div class="str">'
     h += ''.join(f'<div class="panel rv">{icon(i)}<h3>{t(a)}</h3><p>{t(b)}</p><p class="proof"><b class="n">{num}</b><span class="small">{t(c)}</span></p></div>' for i, a, b, num, c in STRENGTHS) + '</div></section>'
-    h += f'''<section class="sec wrap" id="products"><h2 class="rv">{t(('The product list', 'قائمة المنتجات'))}</h2>
-<p class="sub rv">{t(('What I’ve worked on, by domain. Items marked Discovery are ideas I researched and shaped before any build.', 'ما عملت عليه بحسب المجال. ما يحمل علامة «استكشاف» أفكار بحثتها وصغتها قبل البناء.'))}</p>
+    h += f'''<section class="sec wrap" id="products"><h2 class="rv">{t(('25 products, from discovery to launch', '25 منتجًا، من الاستكشاف إلى الإطلاق'))}</h2>
+<p class="sub rv">{t(('Grouped by domain. Items marked Discovery are ideas I researched and shaped before any build.', 'مرتبة بحسب المجال. ما يحمل علامة «استكشاف» أفكار بحثتها وصغتها قبل البناء.'))}</p>
 <div class="doms">{products()}</div></section>
 </div>
 <section class="contact wrap" id="contact">
@@ -439,8 +439,8 @@ def resume():
 <div class="btns cv-act"><a class="btn solid" href="{pdf}" download>{t(('Download PDF', 'تنزيل PDF'))}</a><button class="btn" id="print">{t(('Print', 'طباعة'))}</button></div>
 <div class="cv-head"><img src="/assets/kamel-560.webp" width="96" height="96" alt=""><div><h1>{t(NAME)}</h1><p class="r">{t(('Head of Product. Product builder, AI-native.', 'رئيس المنتج. باني منتجات يعمل بالذكاء الاصطناعي.'))}</p></div>
 <div class="cv-links small"><a href="mailto:{EMAIL}" dir="ltr">{EMAIL}</a><a href="{LINKEDIN}" dir="ltr">linkedin.com/in/kamel-nabil</a><a href="tel:{PHONE.replace(' ', '')}" dir="ltr">{PHONE}</a><a href="{SITE}{p}/" dir="ltr">kamelnabil.com</a><span>{t(('Cairo, Egypt', 'القاهرة، مصر'))}</span></div></div>
-<section><h2>{t(('Summary', 'نبذة'))}</h2><p class="sub">{t(('19+ years in software, 12 in product leadership, with 22 products across 8 domains. I build digital products that grow adoption, revenue and valuation. I operate with a founder mindset and thrive in high-trust environments where I can own the vision and deliver meaningful impact.',
-  'أكثر من 19 عامًا في البرمجيات، منها 12 في قيادة المنتجات، و22 منتجًا في 8 مجالات. أبني منتجات رقمية تنمّي الاستخدام والإيرادات والتقييم. أعمل بعقلية المؤسس، وأتألق في بيئات الثقة العالية حيث أتولى الرؤية وأحقق أثرًا ملموسًا.'))}</p></section>
+<section><h2>{t(('Summary', 'نبذة'))}</h2><p class="sub">{t(('19+ years in software, 12 in product leadership, with 25 products, from discovery to launch, across 8 domains. I build digital products that grow adoption, revenue and valuation. I operate with a founder mindset and thrive in high-trust environments where I can own the vision and deliver meaningful impact.',
+  'أكثر من 19 عامًا في البرمجيات، منها 12 في قيادة المنتجات، و25 منتجًا من الاستكشاف إلى الإطلاق في 8 مجالات. أبني منتجات رقمية تنمّي الاستخدام والإيرادات والتقييم. أعمل بعقلية المؤسس، وأتألق في بيئات الثقة العالية حيث أتولى الرؤية وأحقق أثرًا ملموسًا.'))}</p></section>
 <section><h2>{t(('Core strengths', 'نقاط القوة'))}</h2><div class="cols core">{core}</div></section>
 <section><h2>{t(('Experience', 'الخبرة'))}</h2>{jobs}</section>
 <section><h2>{t(('Skills', 'المهارات'))}</h2><div class="cols">{skills}</div></section>

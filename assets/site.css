@@ -51,6 +51,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 [lang=ar] .lab{font-weight:700;font-size:13px;letter-spacing:0}
 .n{font-family:Sora,sans-serif;font-weight:600;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
 [dir=rtl] .n{text-align:right}
+[dir=rtl] [dir=ltr] .n{text-align:left}
 .cur{font:400 .6em var(--small);color:var(--muted);letter-spacing:0}
 [lang=ar] .cur{font-size:.7em}
 .sub{color:var(--sub)}
@@ -105,7 +106,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 .float .n{display:block;font-size:32px;line-height:1.25}
 .float .small{display:block;font-size:13px;color:var(--sub)}
 .mini{display:flex;align-items:flex-end;gap:10px;height:56px;margin-top:12px}
-.mini i{flex:1;border-radius:3px 3px 0 0;background:var(--quiet);height:4%;transform-origin:bottom}
+.mini i{flex:1;border-radius:3px 3px 0 0;background:var(--quiet);height:7.3%;transform-origin:bottom}
 .mini i:last-child{height:100%;background:linear-gradient(180deg,#7AF5E6,#3D6CF2)}
 
 /* Time switch */
