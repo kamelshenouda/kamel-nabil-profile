@@ -19,45 +19,12 @@ def t(pair):
     return pair if isinstance(pair, str) else pair[AR]
 
 
-def n(text, cls=''):
-    return f'<span class="n {cls}">{text}</span>'
-
-
-def icon(paths):
-    return f'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">{paths}</svg>'
-
-
-ARROW = icon('<path d="M5 12h14M13 6l6 6-6 6"/>')
-MOON = '<svg class="i moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>'
-SUN = '<svg class="i sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M18.4 5.6l-1.1 1.1M6.7 17.3l-1.1 1.1"/></svg>'
 
 NAME = ('Kamel Nabil', 'كامل نبيل')
 ROLE = ('Head of Product', 'رئيس المنتج')
 
 
-def fig(label, value, sub='', cls='up-count', d=0):
-    sub = f'<span class="small">{t(sub)}</span>' if sub else ''
-    return f'<div class="panel fig rv" style="--d:{d}ms"><span class="lab">{t(label)}</span>{n(t(value), cls)}{sub}</div>'
-
-
-def did(items):
-    return '<ul class="did rv">' + ''.join(f'<li>{t(i)}</li>' for i in items) + '</ul>'
-
-
-def meta(years, company, role):
-    return f'<div class="meta rv">{n(t(years)) if isinstance(years, str) else f'<span class="n" style="direction:{("ltr", "rtl")[AR]}">{t(years)}</span>'}<b>{t(company)}</b><span class="small">{t(role)}</span></div>'
-
-
-def chapter(id_, years, company, role, title, copy, body):
-    return f'''<section class="chap wrap" id="{id_}">
-{meta(years, company, role)}
-<div><h2 class="rv">{t(title)}</h2><p class="copy rv">{t(copy)}</p>
-{body}</div>
-</section>'''
-
-
-
-def head(title, desc, path, alt, og):
+def head(title, desc, path, alt, og, cls=''):
     lang = ('en', 'ar')[AR]
     en, ar = (alt, path) if AR else (path, alt)
     person = {
@@ -69,7 +36,7 @@ def head(title, desc, path, alt, og):
             'alumniOf': {'@type': 'CollegeOrUniversity', 'name': 'Ain Shams University'},
             'address': {'@type': 'PostalAddress', 'addressLocality': 'Cairo', 'addressCountry': 'EG'},
         }}
-    preload = ('cairo-arabic', 'sora') if AR else ('sora', 'outfit')
+    preload = ('readex-arabic',) if AR else ('host-latin',)
     return f'''<!DOCTYPE html>
 <html lang="{lang}" dir="{('ltr', 'rtl')[AR]}">
 <head>
@@ -78,10 +45,6 @@ def head(title, desc, path, alt, og):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>
 document.documentElement.classList.add('js');
-(function () {{
-  var t; try {{ t = localStorage.getItem('kn-theme'); }} catch (e) {{}}
-  document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-}})();
 </script>
 <!-- Google Analytics: runs only on kamelnabil.com and its subdomains -->
 <script>
@@ -105,7 +68,7 @@ if (/(^|\\.)kamelnabil\\.com$/.test(location.hostname)) {{
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#0a0a0b">
+<meta name="theme-color" content="#0e5c46">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="{t(NAME)}">
 <meta property="og:locale" content="{('en_US', 'ar_AR')[AR]}">
@@ -121,7 +84,7 @@ if (/(^|\\.)kamelnabil\\.com$/.test(location.hostname)) {{
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">{json.dumps(person, ensure_ascii=False)}</script>
 </head>
-<body>
+<body{f' class="{cls}"' if cls else ''}>
 <a class="skip" href="#main">{t(('Skip to content', 'انتقل إلى المحتوى'))}</a>
 '''
 
@@ -129,7 +92,8 @@ if (/(^|\\.)kamelnabil\\.com$/.test(location.hostname)) {{
 def nav(home, alt):
     links = ''
     p = ('', '/ar')[AR]
-    for href, label in [('#work', ('Work', 'الأعمال')), ('#products', ('Products', 'المنتجات')),
+    for href, label in [('#strengths', ('Strengths', 'نقاط القوة')), ('#products', ('Products', 'المنتجات')),
+                        ('#experience', ('Experience', 'الخبرة')),
                         ('/resume/', ('Resume', 'السيرة الذاتية')), ('#contact', ('Contact', 'التواصل'))]:
         if href[0] == '/':
             href = p + href
@@ -140,13 +104,13 @@ def nav(home, alt):
     return f'''<header class="nav"><div class="wrap">
 <a class="brand" href="{p}/">{t(NAME)}</a>
 <nav style="display:contents" aria-label="{t(('Main', 'الرئيسية'))}">{links}</nav>
-<div class="tools">{other}<button class="tool" id="theme" aria-label="{t(('Switch light or dark theme', 'تبديل المظهر الفاتح والداكن'))}">{MOON}{SUN}</button></div>
+<div class="tools">{other}</div>
 </div></header>
 '''
 
 
 def foot():
-    return f'''<footer><div class="wrap small"><span>{t(NAME)} · {t(ROLE)}</span><span>{t(('Cairo, Egypt', 'القاهرة، مصر'))}</span></div></footer>
+    return f'''<footer><div class="wrap"><span>{t(NAME)} · {t(('Cairo, Egypt', 'القاهرة، مصر'))}</span><a class="ln" href="/interactive-resume/" hreflang="en">{t(('Interactive resume, original version', 'السيرة التفاعلية، النسخة الأصلية (بالإنجليزية)'))}</a></div></footer>
 <script src="/assets/site.js" defer></script>
 <script src="https://kamelnabil.com/notify.js" defer></script>
 </body>
@@ -177,184 +141,158 @@ PRODUCTS = [
 ]
 
 
-def products():
+# Kamel's own six strengths, in his words.
+STRENGTHS = [
+    (('Product builder', 'باني منتجات'), ('I’ve built products across wealth-tech, fintech, logistics, edtech, SaaS, <span class="nb">e-commerce</span>, bots and AI-powered features, from first discovery to launch.', 'بنيت منتجات في تقنية الثروات والتقنية المالية واللوجستية والتعليمية وSaaS والتجارة الإلكترونية والروبوتات والذكاء الاصطناعي، من الاستكشاف إلى الإطلاق.')),
+    (('Design craft', 'إتقان التصميم'), ('I obsess over frictionless UX and end-to-end journeys. I’ve seen that truly seamless experiences are what unlock real product-led growth.', 'أهتم بشدة بتجربة بلا تعقيد وبالرحلة من بدايتها إلى نهايتها. رأيت أن التجارب السلسة حقًا هي ما يطلق النمو المدفوع بالمنتج.')),
+    (('Business-oriented', 'التركيز على الأعمال'), ('I work from vision and North Star down to execution, with every roadmap and decision tied to clear, measurable business outcomes.', 'أعمل من الرؤية والمقياس الرئيسي نزولًا إلى التنفيذ، وأربط كل خارطة طريق وكل قرار بنتائج أعمال واضحة قابلة للقياس.')),
+    (('Customer-centric', 'محورية العميل'), ('I work closely with customers, using their feedback and behavior to refine the product around real needs rather than assumptions.', 'أعمل عن قرب مع العملاء، وأستخدم آراءهم وسلوكهم لتحسين المنتج وفق احتياجات حقيقية لا افتراضات.')),
+    (('AI-native', 'الذكاء الاصطناعي أولًا'), ('I learn and experiment daily, using AI for discovery, documentation, analysis, UX writing, feedback and prototyping, and building it into the products themselves.', 'أتعلم وأجرّب يوميًا، وأستخدم الذكاء الاصطناعي في الاستكشاف والتوثيق والتحليل وكتابة الواجهات ومعالجة الآراء والنماذج الأولية، وفي المنتجات نفسها.')),
+    (('Founder mindset', 'عقلية المؤسس'), ('I operate like a founder, caring deeply about the product, customers and long-term outcomes. I do my best in high-trust environments.', 'أعمل كمؤسس، وأهتم بعمق بالمنتج والعملاء والنتائج على المدى الطويل. وأقدّم أفضل ما لدي في بيئات الثقة العالية.')),
+]
+
+
+# ── Playable miniatures, one per domain. Illustrations, not real screens. ──
+
+def mini_wealth():
+    return f"""<div class="ui" data-ui="ipo"><p class="u-h">{t(('New listing', 'اكتتاب جديد'))}</p>
+<p class="u-s">{t(('How many shares would you like?', 'كم سهمًا تريد؟'))}</p>
+<div class="step"><button data-d="-10" aria-label="{t(('Fewer shares', 'أسهم أقل'))}">−</button><output class="big num">20</output><button data-d="10" aria-label="{t(('More shares', 'أسهم أكثر'))}">+</button></div>
+<p class="row"><span>{t(('You pay', 'المبلغ'))}</span><span><b class="num" data-total>500</b> {t(('SAR', 'ر.س'))}</span></p>
+<button class="cta" data-done="{t(('Subscribed', 'تم الاكتتاب'))}">{t(('Subscribe', 'اكتتب'))}</button></div>"""
+
+
+def mini_logistics():
+    steps = [('Picked up', 'تم الاستلام'), ('In transit', 'في الطريق'), ('Out for delivery', 'خرج للتوصيل'), ('Delivered', 'تم التوصيل')]
+    lis = ''.join(f'<li{" class=on" if i == 0 else ""}>{t(x)}</li>' for i, x in enumerate(steps))
+    return f"""<div class="ui" data-ui="ship"><p class="u-h">{t(('Order on its way', 'الطلب في الطريق'))}</p>
+<ol class="track">{lis}</ol>
+<button class="cta" data-again="{t(('Send another', 'أرسل طلبًا آخر'))}">{t(('Move the parcel', 'حرّك الشحنة'))}</button></div>"""
+
+
+def mini_saas():
+    items = [(('Dark mode', 'الوضع الداكن'), 41), (('Offline access', 'العمل دون اتصال'), 40), (('Weekly summary', 'ملخص أسبوعي'), 38)]
+    lis = ''.join(f'<li><button aria-pressed="false" aria-label="{t(("Vote for", "صوّت لـ"))} {t(a)}"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 7l5-5 5 5"/></svg><b class="num">{v}</b></button><span>{t(a)}</span></li>' for a, v in items)
+    return f"""<div class="ui" data-ui="vote"><p class="u-h">{t(('What should we build next?', 'ماذا نبني بعد ذلك؟'))}</p>
+<ul class="votes">{lis}</ul><p class="u-s">{t(('Vote and watch the list reorder.', 'صوّت وشاهد القائمة تعيد ترتيب نفسها.'))}</p></div>"""
+
+
+def mini_ai():
+    goals = [(('Long-term growth', 'نمو طويل الأجل'), 82, ('A close match. Growth is what this deal is built for.', 'مناسبة جدًا. النمو هو هدف هذه الصفقة.')),
+             (('Regular income', 'دخل منتظم'), 46, ('A partial match. It pays out, but not often.', 'مناسبة جزئيًا. توزع أرباحًا لكن ليس كثيرًا.')),
+             (('Low risk', 'مخاطر منخفضة'), 18, ('Probably not. The price can swing a lot.', 'غالبًا لا. قد يتقلب السعر كثيرًا.'))]
+    b = ''.join(f'<button aria-pressed="{"true" if i == 0 else "false"}" data-fit="{f}" data-say="{t(s_)}">{t(a)}</button>' for i, (a, f, s_) in enumerate(goals))
+    return f"""<div class="ui" data-ui="fit"><p class="u-h">{t(('Is this deal right for me?', 'هل تناسبني هذه الصفقة؟'))}</p>
+<div class="chips" role="group" aria-label="{t(('Your goal', 'هدفك'))}">{b}</div>
+<div class="fit" aria-hidden="true"><i style="width:82%"></i></div>
+<p class="say" aria-live="polite">{t(goals[0][2])}</p></div>"""
+
+
+def mini_fintech():
+    return f"""<div class="ui" data-ui="cash"><p class="u-s">{t(('Wallet balance', 'رصيد المحفظة'))}</p>
+<p class="bal"><output class="big num">4,850</output> {t(('EGP', 'جنيه'))}</p>
+<ul class="moves"><li><span>{t(('Order paid', 'طلب مدفوع'))}</span><span class="num">▲ 350</span></li></ul>
+<button class="cta" data-label="{t(('Cash out', 'سحب'))}" data-reset="{t(('Start again', 'ابدأ من جديد'))}">{t(('Cash out 1,000', 'اسحب 1,000'))}</button></div>"""
+
+
+def mini_edtech():
+    names = ('Mona Ali Sara Omar Nour Adam Laila Karim'.split(), 'منى علي سارة عمر نور آدم ليلى كريم'.split())[AR]
+    seats = ''.join(f'<button aria-pressed="{"true" if i in (0, 3) else "false"}">{x}</button>' for i, x in enumerate(names))
+    return f"""<div class="ui" data-ui="seats"><p class="u-h">{t(('Who’s here today?', 'من حضر اليوم؟'))}</p>
+<div class="seats">{seats}</div><p class="row" aria-live="polite"><span>{t(('Present', 'الحاضرون'))}</span><b class="num" dir="ltr"><span data-n>2</span> / 8</b></p></div>"""
+
+
+def mini_shop():
+    sw = ''.join(f'<button style="--c:{c}" aria-pressed="{"true" if i == 0 else "false"}" aria-label="{t(n_)}"></button>' for i, (c, n_) in enumerate([('#ff6b4a', ('Coral', 'مرجاني')), ('#1f6bff', ('Blue', 'أزرق')), ('#0e5c46', ('Green', 'أخضر')), ('#5b3df5', ('Violet', 'بنفسجي'))]))
+    return f"""<div class="ui" data-ui="shop" style="--c:#ff6b4a"><div class="store"><p>{t(('Your store', 'متجرك'))}</p><div><i></i><i></i><i></i></div></div>
+<p class="row"><span>{t(('Pick a color', 'اختر لونًا'))}</span><span class="sw">{sw}</span></p>
+<button class="cta" data-done="{t(('Your store is open', 'متجرك مفتوح الآن'))}">{t(('Open the store', 'افتح المتجر'))}</button></div>"""
+
+
+def mini_chat():
+    return f"""<div class="ui chat" data-ui="chat"><p class="b them">{t(('Hi! Do you have the blue shirt in medium?', 'مرحبًا! هل القميص الأزرق متوفر بمقاس وسط؟'))}</p>
+<p class="b me">{t(('Yes, we do. Shall I send it?', 'نعم، متوفر. هل أرسله لك؟'))}</p><p class="b them">{t(('Yes please', 'نعم من فضلك'))}</p>
+<div class="b order" aria-live="polite" hidden><b>{t(('Order created', 'تم إنشاء الطلب'))}</b><span>{t(('Blue shirt, medium', 'قميص أزرق، وسط'))}</span></div>
+<button class="cta" data-again="{t(('Start again', 'ابدأ من جديد'))}">{t(('Turn this chat into an order', 'حوّل المحادثة إلى طلب'))}</button></div>"""
+
+
+# Same order as PRODUCTS: colour, ink on that colour, one-line description, miniature.
+DECK = [
+    ('#0e5c46', '#fff', ('Investing in stocks, IPOs, gold and deposits from one app.', 'الاستثمار في الأسهم والاكتتابات والذهب والودائع من تطبيق واحد.'), mini_wealth),
+    ('#ff6b4a', '#1c0a05', ('Shipping, imports and performance data for online sellers.', 'الشحن والاستيراد وبيانات الأداء للبائعين عبر الإنترنت.'), mini_logistics),
+    ('#5b3df5', '#fff', ('Tools that help teams listen to users and grow on subscription.', 'أدوات تساعد الفرق على الاستماع للمستخدمين والنمو بالاشتراكات.'), mini_saas),
+    ('#17171f', '#fff', ('Turning complex investment data into an answer people understand.', 'تحويل بيانات الاستثمار المعقدة إلى إجابة يفهمها الناس.'), mini_ai),
+    ('#1f5fff', '#fff', ('Wallets and lending that keep a merchant’s cash moving.', 'محافظ وتمويل يحافظان على حركة أموال التاجر.'), mini_fintech),
+    ('#ffcf40', '#201800', ('Classroom management for teachers, and math that feels like play.', 'إدارة الصف للمعلمين، ورياضيات تشبه اللعب.'), mini_edtech),
+    ('#b9ecd2', '#06281c', ('An online store with payments and shipping already inside.', 'متجر إلكتروني بالدفع والشحن جاهزين.'), mini_shop),
+    ('#a9dcff', '#061f33', ('Conversations that turn into orders without retyping anything.', 'محادثات تتحول إلى طلبات دون إعادة كتابة.'), mini_chat),
+]
+
+
+def deck():
     out = ''
-    for dom, items in PRODUCTS:
-        lis = ''.join(f'<li>{i[AR]}{"<span class=tag>" + t(("Discovery", "استكشاف")) + "</span>" if len(i) > 2 else ""}</li>' for i in items)
-        out += f'<div class="panel rv"><h3>{t(dom)}</h3><ul>{lis}</ul></div>'
+    for i, ((dom, items), (bg, ink, line, mini)) in enumerate(zip(PRODUCTS, DECK)):
+        lis = ''.join(f'<li>{x[AR]}{f" <em>{t(('discovery', 'استكشاف'))}</em>" if len(x) > 2 else ""}</li>' for x in items)
+        out += f"""<article class="card" style="--i:{i};--k:{bg};--on:{ink}"><div class="in"><div class="c-t"><h3>{t(dom)}</h3><p>{t(line)}</p><ul>{lis}</ul></div><div class="c-u">{mini()}</div></div></article>
+"""
     return out
 
 
-# Kamel's own six strengths, each paired with a result that backs it.
-STRENGTHS = [
-    ('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>', ('Product builder', 'باني منتجات'),
-     ('I’ve built products across wealth-tech, fintech, logistics, edtech, SaaS, e-commerce, bots and AI-powered features.', 'بنيت منتجات في تقنية الثروات والتقنية المالية واللوجستية والتعليمية وSaaS والتجارة الإلكترونية والروبوتات والذكاء الاصطناعي.'),
-     '25', ('products, from discovery to launch', 'منتجًا، من الاستكشاف إلى الإطلاق')),
-    ('<path d="M4 17c4 0 4-10 8-10s4 6 8 6"/><path d="M17 10l3 3-3 3"/>', ('Design craft', 'إتقان التصميم'),
-     ('I obsess over frictionless UX and end-to-end journeys. I’ve seen that truly seamless experiences are what unlock product-led growth.', 'أهتم بشدة بتجربة بلا تعقيد وبالرحلة من بدايتها إلى نهايتها. رأيت أن التجارب السلسة حقًا هي ما يطلق النمو المدفوع بالمنتج.'),
-     '3 → 4.9', ('TeacherKit’s App Store rating', 'تقييم TeacherKit على App Store')),
-    ('<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>', ('Business-oriented', 'التركيز على الأعمال'),
-     ('I work from vision and North Star down to execution, with every roadmap and decision tied to a clear, measurable outcome.', 'أعمل من الرؤية والمقياس الرئيسي نزولًا إلى التنفيذ، وأربط كل خارطة طريق وكل قرار بنتيجة واضحة قابلة للقياس.'),
-     '25×', ('sales through Sllr in 2.5 years', 'المبيعات عبر Sllr في عامين ونصف')),
-    ('<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>', ('Customer-centric', 'محورية العميل'),
-     ('I work closely with customers, using their feedback and behavior to refine the product around real needs rather than assumptions.', 'أعمل عن قرب مع العملاء، وأستخدم آراءهم وسلوكهم لتحسين المنتج وفق احتياجات حقيقية لا افتراضات.'),
-     '18h / 7d', ('support team I built at Instabug', 'فريق دعم بنيته في Instabug')),
-    ('<path d="M12 4l1.8 5.2L19 11l-5.2 1.8L12 18l-1.8-5.2L5 11l5.2-1.8z"/><path d="M19 17v3M17.5 18.5h3"/>', ('AI-native', 'الذكاء الاصطناعي أولًا'),
-     ('I learn and experiment daily, and use AI for discovery, documentation, analysis, UX writing, feedback and prototyping. I ship it in products too.', 'أتعلم وأجرّب يوميًا، وأستخدم الذكاء الاصطناعي في الاستكشاف والتوثيق والتحليل وكتابة الواجهات ومعالجة الآراء والنماذج الأولية، وفي المنتجات نفسها.'),
-     '2', ('AI features in the product list below', 'ميزتا ذكاء اصطناعي في قائمة المنتجات أدناه')),
-    ('<path d="M6 21V4M6 5h12l-3 4 3 4H6"/>', ('Founder mindset', 'عقلية المؤسس'),
-     ('I operate like a founder, caring deeply about the product, its customers and the long term. I do my best work in high-trust environments.', 'أعمل كمؤسس، وأهتم بعمق بالمنتج وعملائه ونتائجه على المدى الطويل. وأقدّم أفضل ما لدي في بيئات الثقة العالية.'),
-     '2×', ('Awaed’s valuation in one year', 'تقييم عوائد خلال عام')),
-]
-
-STAR = 'M19 3l4.9 10.2 11.1 1.5-8.1 7.7 2 11.1L19 28.1 9.1 33.5l2-11.1L3 14.7l11.1-1.5z'
-
-
-def stars(cls):
-    return f'<svg class="{cls}" viewBox="0 0 210 38" aria-hidden="true">' + ''.join(f'<path transform="translate({i * 43} 0)" d="{STAR}"/>' for i in range(5)) + '</svg>'
-
-
-def mult(rows):
+def experience():
     out = ''
-    for label, v in rows:
-        out += f'<div class="row"><span class="t">{t(label)}</span><span class="bars grow" aria-hidden="true"><i style="--v:1"></i><i style="--v:{v}"></i></span>{n(f"{v}×")}</div>'
-    key = f'<div class="key small"><span>{t(("Before", "قبل"))}</span><span>{t(("After", "بعد"))}</span></div>'
-    return f'<div class="panel mult rv">{out}{key}</div>'
+    for i, (role, co, per, ctx, wins, items) in enumerate(JOBS):
+        w = '<ul class="wins">' + ''.join(f'<li>{t(x)}</li>' for x in wins) + '</ul>' if wins else ''
+        out += f"""<details class="xp"{' open' if i == 0 else ''}><summary><span class="x-p">{t(per)}</span><span class="x-c">{t(co).split(' · ')[0]}</span><span class="x-r">{t(role)}</span><i aria-hidden="true"></i></summary>
+<div class="x-b"><div><p class="ctx">{t(ctx)}</p>{w}</div><ul class="did">{"".join(f"<li>{t(x)}</li>" for x in items)}</ul></div></details>
+"""
+    return out
 
 
 def home():
     p = ('', '/ar')[AR]
-    arrow = '<em>→</em>'
-    title = t(('Kamel Nabil: Head of Product', 'كامل نبيل: رئيس المنتج'))
-    desc = t(('Head of Product at Awaed. 19+ years in software, 12 in product, 25 products from discovery to launch, across 8 domains.',
-              'رئيس المنتج في عوائد. أكثر من 19 عامًا في البرمجيات، منها 12 في إدارة المنتجات، و25 منتجًا من الاستكشاف إلى الإطلاق في 8 مجالات.'))
+    title = t(('Kamel Nabil: Product Builder', 'كامل نبيل: باني منتجات'))
+    desc = t(('Product builder and Head of Product. 19+ years in software, 25 products from discovery to launch, across 8 domains.',
+              'باني منتجات ورئيس منتج. أكثر من 19 عامًا في البرمجيات، و25 منتجًا من الاستكشاف إلى الإطلاق في 8 مجالات.'))
+    words = [(('investors', 'للمستثمرين'), '#0e5c46', '#fff'), (('merchants', 'للتجار'), '#ff6b4a', '#1c0a05'), (('app teams', 'لفرق التطبيقات'), '#5b3df5', '#fff'),
+             (('teachers', 'للمعلمين'), '#ffcf40', '#201800'), (('online sellers', 'للبائعين'), '#1f5fff', '#fff'), (('people', 'للناس'), '#0e5c46', '#fff')]
+    cyc = ''.join(f'<span class="w{" on" if i == 0 else ""}" data-bg="{b}" data-ink="{k}">{t(w)}.</span>' for i, (w, b, k) in enumerate(words))
+    strengths = ''.join(f'<li class="st{" on" if i == 0 else ""}"><button aria-expanded="{"true" if i == 0 else "false"}" aria-controls="st{i}"><span>{t(a)}</span></button><div class="st-b" id="st{i}"><p>{t(b)}</p></div></li>' for i, (a, b) in enumerate(STRENGTHS))
     h = head(title, desc, p + '/', ('/ar/', '/')[AR], ('og.jpg', 'og-ar.jpg')[AR]) + nav(True, ('/ar/', '/')[AR])
-    h += f'''<main id="main">
-<section class="hero wrap">
-<div>
-<p class="lab rv">{t(('Head of Product at Awaed', 'رئيس المنتج في عوائد'))}</p>
-<h1 class="rv" style="--d:90ms">{t(('I take products from first version to real growth.', 'آخذ المنتجات من نسختها الأولى إلى نموٍّ حقيقي.'))}</h1>
-<p class="lead rv" style="--d:180ms">{t(("I’m <strong>Kamel Nabil</strong>, a product builder with 19+ years in software, 12 of them in product. I’ve worked on 25 products, from discovery to launch, across 8 domains. I started in quality engineering, so I still look for what breaks first.",
-  'أنا <strong>كامل نبيل</strong>، باني منتجات بخبرة تتجاوز 19 عامًا في البرمجيات، منها 12 في إدارة المنتجات، و25 منتجًا من الاستكشاف إلى الإطلاق في 8 مجالات. بدأت في هندسة الجودة، وما زلت أبحث أولًا عمّا قد يتعطل.'))}</p>
-<div class="btns rv" style="--d:270ms"><a class="btn solid" href="#work">{t(('See the work', 'شاهد الأعمال'))}</a><a class="btn" href="#contact">{t(('Get in touch', 'تواصل معي'))}</a></div>
+    return h + f"""<main id="main">
+<section class="hero" id="hero"><div class="wrap">
+<div class="h-t">
+<h1 aria-label="{t(('I build products for people.', 'أبني منتجات للناس.'))}"><span aria-hidden="true"><span class="l1">{t(('I build products for', 'أبني منتجات'))}</span><span class="cyc" id="cyc">{cyc}</span></span></h1>
+<p class="lead">{t(('I’m Kamel Nabil, a product builder and Head of Product. In 19+ years in software I’ve worked on 25 products, from discovery to launch, across 8 domains.',
+   'أنا كامل نبيل، باني منتجات ورئيس منتج. خلال أكثر من 19 عامًا في البرمجيات عملت على 25 منتجًا من الاستكشاف إلى الإطلاق في 8 مجالات.'))}</p>
+<div class="time" id="time"><span id="tq">{t(('How long do you have?', 'كم لديك من الوقت؟'))}</span><div class="seg" role="group" aria-labelledby="tq"><button data-view="brief" aria-pressed="false">{t(('30 seconds', '30 ثانية'))}</button><button data-view="story" aria-pressed="true">{t(('3 minutes', '3 دقائق'))}</button><a href="{p}/resume/">{t(('Full resume', 'السيرة كاملة'))}</a></div></div>
 </div>
-<div class="stage rv" style="--d:180ms">
-<div class="portrait"><img src="/assets/kamel-1000.webp" srcset="/assets/kamel-560.webp 560w,/assets/kamel-1000.webp 1000w" sizes="(max-width:900px) 90vw,480px" width="1000" height="1000" decoding="async" fetchpriority="high" alt="{t(('Portrait of Kamel Nabil', 'صورة كامل نبيل'))}"></div>
-<div class="float a"><span class="small">{t(('Sllr active stores, up from 73', 'متاجر Sllr النشطة، بعد 73'))}</span>{n('1,004', 'up-count')}<div class="mini" aria-hidden="true"><i></i><i></i></div></div>
-<div class="float b"><div lang="{('ar', 'en')[AR]}" dir="{('rtl', 'ltr')[AR]}">{n('25', 'up-count')}<span class="small" style="font-family:{('Cairo', 'Montserrat')[AR]},sans-serif">{('منتجًا، من الاستكشاف إلى الإطلاق', 'products, from discovery to launch')[AR]}</span></div></div>
-</div>
-</section>
+<div class="h-p"><img src="/assets/kamel-cutout.webp" srcset="/assets/kamel-cutout-760.webp 760w,/assets/kamel-cutout.webp 1300w" sizes="(max-width:900px) 100vw,50vw" width="1300" height="1300" fetchpriority="high" alt="{t(('Kamel Nabil, smiling, in a white shirt', 'كامل نبيل مبتسمًا بقميص أبيض'))}"></div>
+</div></section>
 
-<section class="time wrap" aria-label="{t(('Reading time', 'مدة القراءة'))}">
-<h2>{t(('How long do you have?', 'كم لديك من الوقت؟'))}</h2>
-<div class="seg"><button data-view="brief" aria-pressed="false">{t(('30 seconds', '30 ثانية'))}</button><button data-view="story" aria-pressed="true">{t(('3 minutes', '3 دقائق'))}</button><a href="{p}/resume/">{t(('Full resume', 'السيرة كاملة'))}</a></div>
-</section>
-
-<section id="brief" class="wrap" hidden>
-<h2>{t(('Product leader who scales early products, now running product at a Saudi wealth-tech app.', 'قائد منتجات يوسّع المنتجات الناشئة، ويقود اليوم المنتج في تطبيق سعودي لتقنية الثروات.'))}</h2>
-<div class="bgrid">
-<div class="panel"><span class="lab">{t(('Awaed · now', 'عوائد · الآن'))}</span>{n('3×')}<span class="small">{t(('active users, with trading volume doubled', 'المستخدمون النشطون، مع تضاعف حجم التداول'))}</span></div>
-<div class="panel"><span class="lab">Sllr</span>{n('25×')}<span class="small">{t(('sales through the platform in 2.5 years', 'المبيعات عبر المنصة في عامين ونصف'))}</span></div>
-<div class="panel"><span class="lab">{t(('Bosta', 'بوسطة'))}</span>{n('7×')}<span class="small">{t(('annual revenue over 4+ years, as part of the team', 'الإيرادات السنوية خلال أكثر من 4 أعوام، ضمن الفريق'))}</span></div>
-</div>
-<dl class="facts">
-<div><dt class="lab">{t(('Before that', 'قبل ذلك'))}</dt><dd>{t(('Instabug (now Luciq), ITWORX Education, and 7 years in software quality.', 'Instabug (الآن Luciq)، ثم ITWORX Education، و7 أعوام في جودة البرمجيات.'))}</dd></div>
-<div><dt class="lab">{t(('Strongest at', 'نقاط القوة'))}</dt><dd>{t(('Building products with design craft and a business focus. Customer-centric, AI-native, with a founder mindset.', 'بناء المنتجات بإتقان في التصميم وتركيز على الأعمال. العميل في المركز، والذكاء الاصطناعي جزء من العمل، بعقلية المؤسس.'))}</dd></div>
-<div><dt class="lab">{t(('Based in', 'المقر'))}</dt><dd>{t(('Cairo, Egypt. Awaed is in Riyadh.', 'القاهرة، مصر. ومقر عوائد في الرياض.'))}</dd></div>
-</dl>
-<div class="btns"><a class="btn solid" href="mailto:{EMAIL}">{t(('Email me', 'راسلني'))}</a><a class="btn" href="{p}/resume/">{t(('Open the resume', 'افتح السيرة الذاتية'))}</a></div>
-</section>
+<section class="brief wrap" id="brief" hidden>
+<h2>{t(('The short version', 'النسخة المختصرة'))}</h2>
+<dl>
+<div><dt>{t(('Now', 'الآن'))}</dt><dd>{t(('Head of Product at Awaed, a Saudi wealth-tech app.', 'رئيس المنتج في عوائد، تطبيق سعودي لتقنية الثروات.'))}</dd></div>
+<div><dt>{t(('Before', 'سابقًا'))}</dt><dd>{t(('Bosta and Sllr, Instabug (now Luciq), ITWORX Education, and seven years in software quality.', 'بوسطة وSllr، ثم Instabug (الآن Luciq)، وITWORX Education، وسبعة أعوام في جودة البرمجيات.'))}</dd></div>
+<div><dt>{t(('Domains', 'المجالات'))}</dt><dd>{('، ' if AR else ', ').join(f'<span class="nb">{t(d)}</span>' for d, _ in PRODUCTS)}.</dd></div>
+<div><dt>{t(('Strengths', 'نقاط القوة'))}</dt><dd>{t(('Design craft, business focus, customer closeness, daily AI practice and a founder mindset.', 'إتقان التصميم، والتركيز على الأعمال، والقرب من العميل، وممارسة الذكاء الاصطناعي يوميًا، وعقلية المؤسس.'))}</dd></div>
+</dl></section>
 
 <div id="story">
-<div id="work"></div>
-'''
-    h += chapter('awaed', ('2025 – now', '2025 – الآن'), ('Awaed', 'عوائد'), ('Head of Product · Riyadh', 'رئيس المنتج · الرياض'),
-        ('Three times the active users, twice the trading.', 'ثلاثة أضعاف المستخدمين النشطين، وضعف حجم التداول.'),
-        ('Awaed is a Saudi wealth-tech app: US and Saudi stocks, IPOs, gold, funds and time deposits in one place. I lead product strategy and the roadmap for every product line.',
-         'عوائد تطبيق سعودي لتقنية الثروات يجمع الأسهم الأمريكية والسعودية والاكتتابات والذهب والصناديق والودائع لأجل في مكان واحد. أقود استراتيجية المنتج وخارطة الطريق لكل خطوط المنتجات.'),
-        mult([(('Active users', 'المستخدمون النشطون'), 3), (('Trading volume', 'حجم التداول'), 2), (('Company valuation, in one year', 'تقييم الشركة خلال عام'), 2)])
-        + '<div class="figs">'
-        + fig(('Pre and post-market', 'ما قبل السوق وبعده'), ('$2.6B', '2.6'), ('trading volume', 'مليار دولار حجم تداول'))
-        + fig(('Active users', 'المستخدمون النشطون'), '▲ 57%', ('from pre and post-market trading', 'من التداول قبل السوق وبعده'), 'up', 90)
-        + fig(('IPO Access', 'الاكتتابات الأولية'), ('<span class="cur">SAR</span> 5.4M', '5.4'), ('in subscriptions, Saudi and US', 'مليون ر.س اكتتابات سعودية وأمريكية'), 'up-count', 180)
-        + '</div>'
-        + did([('Defined Awaed+, the premium subscription, and led the 4+ features built for it.', 'وضعت استراتيجية عوائد+، الاشتراك المميز، وقدت أكثر من 4 مزايا بُنيت له.'),
-               ('Set the Awaed 2.0 vision: a platform that scales, with AI-powered features.', 'رسمت رؤية عوائد 2.0: منصة قابلة للتوسع بمزايا مدعومة بالذكاء الاصطناعي.')]))
-
-    h += f'''<section class="dots" id="sllr"><div class="pin wrap">
-<div>
-{meta('2022 – 2024', ('Sllr by Bosta', 'Sllr من بوسطة'), ('Principal Product Manager', 'مدير منتجات رئيسي'))}
-<h2>{t(('Every dot is a store selling on Sllr.', 'كل نقطة متجر يبيع عبر Sllr.'))}</h2>
-<p class="copy">{t(('Sllr lets merchants open an online store with payments and shipping built in. I took it from an MVP to a scaled product.',
-   'يتيح Sllr للتجار فتح متجر إلكتروني بالدفع والشحن معًا. أخذته من نسخة أولية إلى منتج واسع الانتشار.'))}</p>
-<div class="count">{n('1,004').replace('<span', '<span id="stores"', 1)}<span class="small">{t(('active stores', 'متجر نشط'))}</span></div>
-<div class="legend small"><span>{t(('73 at the start', '73 في البداية'))}</span><span>{t(('Added since', 'أُضيفت بعدها'))}</span></div>
+<section class="strengths wrap" id="strengths"><h2 class="rv">{t(('What I bring', 'ما أقدّمه'))}</h2><ul>{strengths}</ul></section>
+<section class="products" id="products"><div class="wrap"><div class="p-h"><h2 class="rv">{t(('25 products, from discovery to launch', '25 منتجًا، من الاستكشاف إلى الإطلاق'))}</h2>
+<p class="rv">{t(('Eight domains, each with a small product you can try. They’re illustrations made for this page, not real screens.', 'ثمانية مجالات، ولكل منها منتج صغير يمكنك تجربته. هي نماذج توضيحية لهذه الصفحة وليست شاشات حقيقية.'))}</p></div>
+<div class="deck">{deck()}</div></div></section>
+<section class="exp wrap" id="experience"><h2 class="rv">{t(('Where I’ve worked', 'أين عملت'))}</h2>{experience()}</section>
 </div>
-<div class="field"><canvas id="field" role="img" aria-label="{t(('Dot chart: active stores grew from 73 to 1,004', 'رسم نقطي: ارتفع عدد المتاجر النشطة من 73 إلى 1,004'))}"></canvas></div>
-</div></section>
-<div class="wrap after"><div class="figs">'''
-    h += fig(('Sales through Sllr (GMV)', 'المبيعات عبر Sllr'), (f'<span class="cur">EGP</span> 1.28M {arrow} 32.3M', f'1.28 {arrow} 32.3'), ('25× in 2.5 years', 'مليون جنيه مصري، 25× في عامين ونصف'), 'move')
-    h += fig(('Orders shipped', 'الطلبات المشحونة'), f'2,601 {arrow} 61,310', ('23×, with a 98% success rate', '23×، بنسبة نجاح 98%'), 'move', 90)
-    h += fig(('Online payments', 'المدفوعات الإلكترونية'), (f'<span class="cur">EGP</span> 0 {arrow} 1.1M', f'0 {arrow} 1.1'), ('from 100% cash on delivery', 'مليون جنيه مصري، بعد الدفع نقدًا بالكامل'), 'move', 180)
-    h += '</div>' + did([('Built activation and retention into the product, so growth came from using it.', 'بنيت التفعيل والاحتفاظ داخل المنتج، فجاء النمو من استخدامه.'),
-                         ('Led the rebrand, from strategy to launch.', 'قدت إعادة بناء الهوية، من الاستراتيجية حتى الإطلاق.')]) + '</div>'
 
-    plist = ''.join(f'<li class="panel rv"><b>{t(a)}</b><span>{t(b)}</span></li>' for a, b in [
-        (('Dashboard', 'لوحة التحكم'), ('One place for sellers to run their shipping.', 'مكان واحد يدير منه البائعون شحناتهم.')),
-        (('Wallet', 'المحفظة'), ('A digital wallet for sellers.', 'محفظة رقمية للبائعين.')),
-        (('Analytics', 'التحليلات'), ('Performance data for sellers.', 'بيانات الأداء للبائعين.')),
-        (('Box', 'بوكس'), ('Imports from the US, China and Dubai.', 'الاستيراد من أمريكا والصين ودبي.')),
-        (('Capital', 'كابيتال'), ('Lending for merchants.', 'تمويل للتجار.'))])
-    h += chapter('bosta', '2020 – 2024', ('Bosta', 'بوسطة'), ('Group Product Manager', 'مدير مجموعة منتجات'),
-        ('Five launches that took a shipping company beyond shipping.', 'خمسة إطلاقات نقلت شركة شحن إلى ما بعد الشحن.'),
-        ('Bosta delivers for e-commerce sellers. We built the tools around the delivery, and I was part of the team that turned that into growth and a new direction for the company.',
-         'توصّل بوسطة طلبات بائعي التجارة الإلكترونية. بنينا الأدوات المحيطة بالتوصيل، وكنت ضمن الفريق الذي حوّلها إلى نمو واتجاه جديد للشركة.'),
-        f'<ul class="plist">{plist}</ul><div class="figs two">'
-        + fig(('Annual revenue', 'الإيرادات السنوية'), '7×', ('over 4+ years', 'خلال أكثر من 4 أعوام'))
-        + fig(('Active users', 'المستخدمون النشطون'), '8×', ('over 4+ years', 'خلال أكثر من 4 أعوام'), 'up-count', 90) + '</div>'
-        + did([('Lowered the cost of winning customers with self-serve features.', 'خفّضت تكلفة اكتساب العملاء بمزايا الخدمة الذاتية.'),
-               ('Led the Bosta rebrand, from strategy to launch.', 'قدت إعادة بناء هوية بوسطة، من الاستراتيجية حتى الإطلاق.')]))
-
-    h += chapter('instabug', '2017 – 2020', ('Instabug, now Luciq', 'Instabug، الآن Luciq'), ('Product Manager', 'مدير منتجات'),
-        ('Giving mobile product teams a direct line to their users.', 'خط مباشر بين فرق منتجات الجوال ومستخدميها.'),
-        ('Instabug handles crash reports, performance and surveys for apps including Figma, Lyft, Verizon and PayPal. I built its line of products for product managers.',
-         'توفر Instabug تقارير الأعطال ومراقبة الأداء والاستبيانات لتطبيقات منها Figma وLyft وVerizon وPayPal. بنيت خط منتجاتها الموجّه لمديري المنتجات.'),
-        '<div class="figs">'
-        + fig(('Apps', 'التطبيقات'), ('25K', '25'), ('using the platform', 'ألف تطبيق على المنصة'))
-        + fig(('Devices', 'الأجهزة'), ('4B+', '4+'), ('reached', 'مليارات جهاز'), 'up-count', 90)
-        + fig(('Annual growth', 'النمو السنوي'), '3.5×', ('in 3 years', 'في 3 أعوام'), 'up-count', 180) + '</div>'
-        + did([('Grew In-App Surveys from an MVP to a key part of the Enterprise package.', 'طوّرت الاستبيانات داخل التطبيق من نسخة أولية إلى جزء أساسي من باقة المؤسسات.'),
-               ('Shipped Feature Requests, where users vote on what gets built.', 'أطلقت طلبات المزايا، حيث يصوّت المستخدمون على ما يُبنى.'),
-               ('Built the support team, open 18 hours a day, every day.', 'بنيت فريق الدعم، بخدمة 18 ساعة يوميًا طوال الأسبوع.')]))
-
-    h += chapter('teacherkit', '2015 – 2017', ('ITWORX Education', 'ITWORX Education'), ('Product Manager', 'مدير منتجات'),
-        ('From 3 stars to 4.9, by fixing what frustrated teachers.', 'من 3 نجوم إلى 4.9، بحل ما كان يزعج المعلمين.'),
-        ('TeacherKit helps teachers run a classroom; MathSprint makes school math a game. Two apps became eight, and school enterprises acquired them.',
-         'يساعد TeacherKit المعلمين على إدارة الصف، ويحوّل MathSprint رياضيات المدرسة إلى لعبة. أصبح التطبيقان ثمانية، واستحوذت عليها مؤسسات تعليمية.'),
-        f'<div class="panel rate rv"><span class="n"><em>3 →</em> 4.9</span><span class="stars">{stars("off")}{stars("on")}</span><span class="small">{t(("App Store rating", "التقييم على App Store"))}</span></div>'
-        + did([('Opened a public roadmap, so teachers could shape what came next.', 'فتحت خارطة طريق عامة ليشارك المعلمون في تحديد القادم.'),
-               ('Grew downloads abroad with localization, a help center and videos.', 'زدت التنزيلات عالميًا بالتعريب والترجمة ومركز مساعدة ومقاطع فيديو.')]))
-
-    h += chapter('quality', '2007 – 2015', 'ITWORX', ('Software Quality Engineer to Quality Lead', 'من مهندس جودة إلى قائد الجودة'),
-        ('Before I built products, I broke them for a living.', 'قبل أن أبني المنتجات، كان عملي أن أكتشف أعطالها.'),
-        ('I spent more than seven years testing enterprise software, moving from engineer to senior to quality lead. It’s why I think technically and care about the details users notice.',
-         'أمضيت أكثر من سبعة أعوام في اختبار برمجيات المؤسسات، من مهندس إلى مهندس أول ثم قائد للجودة. لذلك أفكر بعقلية تقنية وأهتم بالتفاصيل التي يلاحظها المستخدم.'), '')
-
-    h += f'<section class="sec wrap" id="how"><h2 class="rv">{t(("What I bring to a team", "ما أضيفه إلى الفريق"))}</h2><div class="str">'
-    h += ''.join(f'<div class="panel rv">{icon(i)}<h3>{t(a)}</h3><p>{t(b)}</p><p class="proof"><b class="n">{num}</b><span class="small">{t(c)}</span></p></div>' for i, a, b, num, c in STRENGTHS) + '</div></section>'
-    h += f'''<section class="sec wrap" id="products"><h2 class="rv">{t(('25 products, from discovery to launch', '25 منتجًا، من الاستكشاف إلى الإطلاق'))}</h2>
-<p class="sub rv">{t(('Grouped by domain. Items marked Discovery are ideas I researched and shaped before any build.', 'مرتبة بحسب المجال. ما يحمل علامة «استكشاف» أفكار بحثتها وصغتها قبل البناء.'))}</p>
-<div class="doms">{products()}</div></section>
-</div>
-<section class="contact wrap" id="contact">
+<section class="contact" id="contact"><div class="wrap">
 <h2>{t(('Let’s talk product.', 'لنتحدث عن المنتجات.'))}</h2>
-<p class="sub">{t(('I do my best work in high-trust teams where I can own the vision and be judged on the outcome.', 'أقدّم أفضل ما لدي في فرق تقوم على الثقة، حيث أتولى الرؤية وأُقاس بالنتيجة.'))}</p>
-<div class="btns"><a class="btn solid" href="mailto:{EMAIL}" dir="ltr">{EMAIL}</a><button class="btn" id="copy" data-email="{EMAIL}" data-done="{t(('Copied', 'تم النسخ'))}"><span aria-live="polite">{t(('Copy email', 'نسخ البريد'))}</span></button><a class="btn" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></div>
-<a class="txt" href="{p}/resume/">{t(('Read the full resume', 'اقرأ السيرة الذاتية كاملة'))}{ARROW}</a>
-</section>
+<a class="mail" href="mailto:{EMAIL}" dir="ltr">{EMAIL}</a>
+<div class="btns"><button class="btn" id="copy" data-email="{EMAIL}" data-done="{t(('Copied', 'تم النسخ'))}"><span aria-live="polite">{t(('Copy email', 'نسخ البريد'))}</span></button><a class="btn" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="{p}/resume/">{t(('Full resume', 'السيرة كاملة'))}</a></div>
+</div></section>
 </main>
-'''
-    return h + foot()
+""" + foot()
 
 
 # ── Resume ──────────────────────────────────────────────────────────────────
@@ -427,18 +365,18 @@ def resume():
     pdf = ('/Kamel-Nabil-Resume.pdf', '/Kamel-Nabil-Resume-AR.pdf')[AR]
     h = head(t(('Kamel Nabil: Resume', 'كامل نبيل: السيرة الذاتية')),
              t(('Resume of Kamel Nabil, Head of Product at Awaed: 19+ years in software, 12 in product leadership.', 'السيرة الذاتية لكامل نبيل، رئيس المنتج في عوائد: أكثر من 19 عامًا في البرمجيات، منها 12 في قيادة المنتجات.')),
-             p + '/resume/', alt, ('og.jpg', 'og-ar.jpg')[AR]) + nav(False, alt)
+             p + '/resume/', alt, ('og.jpg', 'og-ar.jpg')[AR], 'plain') + nav(False, alt)
     jobs = ''
     for role, co, per, ctx, wins, items in JOBS:
         w = '<ul class="wins">' + ''.join(f'<li>{t(x)}</li>' for x in wins) + '</ul>' if wins else ''
-        jobs += f'<article class="job"><header><h3>{t(role)}</h3><span class="per small">{t(per)}</span></header><p class="co">{t(co)}</p><p class="ctx">{t(ctx)}</p>{w}<ul class="did">{"".join(f"<li>{t(i)}</li>" for i in items)}</ul></article>'
+        jobs += f'<article class="job"><header><h3>{t(role)}</h3><span class="per">{t(per)}</span></header><p class="co">{t(co)}</p><p class="ctx">{t(ctx)}</p>{w}<ul class="did">{"".join(f"<li>{t(i)}</li>" for i in items)}</ul></article>'
     skills = ''.join(f'<div><h3>{t(a)}</h3><ul>{"".join(f"<li>{t(i)}</li>" for i in b)}</ul></div>' for a, b in SKILLS)
     core = ''.join(f'<div><h3>{t(a)}</h3><p>{t(b)}</p></div>' for a, b in CORE)
     edu = ''.join(f'<div><h3>{t(a)}</h3><p class="small">{t(b)}</p></div>' for a, b in EDU)
     h += f'''<main class="cv" id="main">
 <div class="btns cv-act"><a class="btn solid" href="{pdf}" download>{t(('Download PDF', 'تنزيل PDF'))}</a><button class="btn" id="print">{t(('Print', 'طباعة'))}</button></div>
 <div class="cv-head"><img src="/assets/kamel-560.webp" width="96" height="96" alt=""><div><h1>{t(NAME)}</h1><p class="r">{t(('Head of Product. Product builder, AI-native.', 'رئيس المنتج. باني منتجات يعمل بالذكاء الاصطناعي.'))}</p></div>
-<div class="cv-links small"><a href="mailto:{EMAIL}" dir="ltr">{EMAIL}</a><a href="{LINKEDIN}" dir="ltr">linkedin.com/in/kamel-nabil</a><a href="tel:{PHONE.replace(' ', '')}" dir="ltr">{PHONE}</a><a href="{SITE}{p}/" dir="ltr">kamelnabil.com</a><span>{t(('Cairo, Egypt', 'القاهرة، مصر'))}</span></div></div>
+<div class="cv-links"><a href="mailto:{EMAIL}" dir="ltr">{EMAIL}</a><a href="{LINKEDIN}" dir="ltr">linkedin.com/in/kamel-nabil</a><a href="tel:{PHONE.replace(' ', '')}" dir="ltr">{PHONE}</a><a href="{SITE}{p}/" dir="ltr">kamelnabil.com</a><span>{t(('Cairo, Egypt', 'القاهرة، مصر'))}</span></div></div>
 <section><h2>{t(('Summary', 'نبذة'))}</h2><p class="sub">{t(('19+ years in software, 12 in product leadership, with 25 products, from discovery to launch, across 8 domains. I build digital products that grow adoption, revenue and valuation. I operate with a founder mindset and thrive in high-trust environments where I can own the vision and deliver meaningful impact.',
   'أكثر من 19 عامًا في البرمجيات، منها 12 في قيادة المنتجات، و25 منتجًا من الاستكشاف إلى الإطلاق في 8 مجالات. أبني منتجات رقمية تنمّي الاستخدام والإيرادات والتقييم. أعمل بعقلية المؤسس، وأتألق في بيئات الثقة العالية حيث أتولى الرؤية وأحقق أثرًا ملموسًا.'))}</p></section>
 <section><h2>{t(('Core strengths', 'نقاط القوة'))}</h2><div class="cols core">{core}</div></section>

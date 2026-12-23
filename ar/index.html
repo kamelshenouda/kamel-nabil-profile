@@ -6,10 +6,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>
 document.documentElement.classList.add('js');
-(function () {
-  var t; try { t = localStorage.getItem('kn-theme'); } catch (e) {}
-  document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-})();
 </script>
 <!-- Google Analytics: runs only on kamelnabil.com and its subdomains -->
 <script>
@@ -24,8 +20,8 @@ if (/(^|\.)kamelnabil\.com$/.test(location.hostname)) {
   gtag('config', 'G-SQX5JZP3MM');
 }
 </script>
-<title>كامل نبيل: رئيس المنتج</title>
-<meta name="description" content="رئيس المنتج في عوائد. أكثر من 19 عامًا في البرمجيات، منها 12 في إدارة المنتجات، و25 منتجًا من الاستكشاف إلى الإطلاق في 8 مجالات.">
+<title>كامل نبيل: باني منتجات</title>
+<meta name="description" content="باني منتجات ورئيس منتج. أكثر من 19 عامًا في البرمجيات، و25 منتجًا من الاستكشاف إلى الإطلاق في 8 مجالات.">
 <link rel="canonical" href="https://kamelnabil.com/ar/">
 <link rel="alternate" hreflang="en" href="https://kamelnabil.com/">
 <link rel="alternate" hreflang="ar" href="https://kamelnabil.com/ar/">
@@ -33,19 +29,19 @@ if (/(^|\.)kamelnabil\.com$/.test(location.hostname)) {
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#0a0a0b">
+<meta name="theme-color" content="#0e5c46">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="كامل نبيل">
 <meta property="og:locale" content="ar_AR">
-<meta property="og:title" content="كامل نبيل: رئيس المنتج">
-<meta property="og:description" content="رئيس المنتج في عوائد. أكثر من 19 عامًا في البرمجيات، منها 12 في إدارة المنتجات، و25 منتجًا من الاستكشاف إلى الإطلاق في 8 مجالات.">
+<meta property="og:title" content="كامل نبيل: باني منتجات">
+<meta property="og:description" content="باني منتجات ورئيس منتج. أكثر من 19 عامًا في البرمجيات، و25 منتجًا من الاستكشاف إلى الإطلاق في 8 مجالات.">
 <meta property="og:url" content="https://kamelnabil.com/ar/">
 <meta property="og:image" content="https://kamelnabil.com/og-ar.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="كامل نبيل، رئيس المنتج في عوائد">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="/assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/readex-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": {"@type": "Person", "name": "Kamel Nabil", "alternateName": "كامل نبيل", "jobTitle": "Head of Product", "url": "https://kamelnabil.com/", "image": "https://kamelnabil.com/assets/kamel-1000.jpg", "sameAs": ["https://linkedin.com/in/kamel-nabil"], "worksFor": {"@type": "Organization", "name": "Awaed"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Ain Shams University"}, "address": {"@type": "PostalAddress", "addressLocality": "Cairo", "addressCountry": "EG"}}}</script>
 </head>
@@ -53,88 +49,82 @@ if (/(^|\.)kamelnabil\.com$/.test(location.hostname)) {
 <a class="skip" href="#main">انتقل إلى المحتوى</a>
 <header class="nav"><div class="wrap">
 <a class="brand" href="/ar/">كامل نبيل</a>
-<nav style="display:contents" aria-label="الرئيسية"><a class="l" href="#work">الأعمال</a><a class="l" href="#products">المنتجات</a><a class="l keep" href="/ar/resume/">السيرة الذاتية</a><a class="l" href="#contact">التواصل</a></nav>
-<div class="tools"><a class="tool" href="/" lang="en" hreflang="en" aria-label="English version">EN</a><button class="tool" id="theme" aria-label="تبديل المظهر الفاتح والداكن"><svg class="i moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg><svg class="i sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M18.4 5.6l-1.1 1.1M6.7 17.3l-1.1 1.1"/></svg></button></div>
+<nav style="display:contents" aria-label="الرئيسية"><a class="l" href="#strengths">نقاط القوة</a><a class="l" href="#products">المنتجات</a><a class="l" href="#experience">الخبرة</a><a class="l keep" href="/ar/resume/">السيرة الذاتية</a><a class="l" href="#contact">التواصل</a></nav>
+<div class="tools"><a class="tool" href="/" lang="en" hreflang="en" aria-label="English version">EN</a></div>
 </div></header>
 <main id="main">
-<section class="hero wrap">
-<div>
-<p class="lab rv">رئيس المنتج في عوائد</p>
-<h1 class="rv" style="--d:90ms">آخذ المنتجات من نسختها الأولى إلى نموٍّ حقيقي.</h1>
-<p class="lead rv" style="--d:180ms">أنا <strong>كامل نبيل</strong>، باني منتجات بخبرة تتجاوز 19 عامًا في البرمجيات، منها 12 في إدارة المنتجات، و25 منتجًا من الاستكشاف إلى الإطلاق في 8 مجالات. بدأت في هندسة الجودة، وما زلت أبحث أولًا عمّا قد يتعطل.</p>
-<div class="btns rv" style="--d:270ms"><a class="btn solid" href="#work">شاهد الأعمال</a><a class="btn" href="#contact">تواصل معي</a></div>
+<section class="hero" id="hero"><div class="wrap">
+<div class="h-t">
+<h1 aria-label="أبني منتجات للناس."><span aria-hidden="true"><span class="l1">أبني منتجات</span><span class="cyc" id="cyc"><span class="w on" data-bg="#0e5c46" data-ink="#fff">للمستثمرين.</span><span class="w" data-bg="#ff6b4a" data-ink="#1c0a05">للتجار.</span><span class="w" data-bg="#5b3df5" data-ink="#fff">لفرق التطبيقات.</span><span class="w" data-bg="#ffcf40" data-ink="#201800">للمعلمين.</span><span class="w" data-bg="#1f5fff" data-ink="#fff">للبائعين.</span><span class="w" data-bg="#0e5c46" data-ink="#fff">للناس.</span></span></span></h1>
+<p class="lead">أنا كامل نبيل، باني منتجات ورئيس منتج. خلال أكثر من 19 عامًا في البرمجيات عملت على 25 منتجًا من الاستكشاف إلى الإطلاق في 8 مجالات.</p>
+<div class="time" id="time"><span id="tq">كم لديك من الوقت؟</span><div class="seg" role="group" aria-labelledby="tq"><button data-view="brief" aria-pressed="false">30 ثانية</button><button data-view="story" aria-pressed="true">3 دقائق</button><a href="/ar/resume/">السيرة كاملة</a></div></div>
 </div>
-<div class="stage rv" style="--d:180ms">
-<div class="portrait"><img src="/assets/kamel-1000.webp" srcset="/assets/kamel-560.webp 560w,/assets/kamel-1000.webp 1000w" sizes="(max-width:900px) 90vw,480px" width="1000" height="1000" decoding="async" fetchpriority="high" alt="صورة كامل نبيل"></div>
-<div class="float a"><span class="small">متاجر Sllr النشطة، بعد 73</span><span class="n up-count">1,004</span><div class="mini" aria-hidden="true"><i></i><i></i></div></div>
-<div class="float b"><div lang="en" dir="ltr"><span class="n up-count">25</span><span class="small" style="font-family:Montserrat,sans-serif">products, from discovery to launch</span></div></div>
-</div>
-</section>
+<div class="h-p"><img src="/assets/kamel-cutout.webp" srcset="/assets/kamel-cutout-760.webp 760w,/assets/kamel-cutout.webp 1300w" sizes="(max-width:900px) 100vw,50vw" width="1300" height="1300" fetchpriority="high" alt="كامل نبيل مبتسمًا بقميص أبيض"></div>
+</div></section>
 
-<section class="time wrap" aria-label="مدة القراءة">
-<h2>كم لديك من الوقت؟</h2>
-<div class="seg"><button data-view="brief" aria-pressed="false">30 ثانية</button><button data-view="story" aria-pressed="true">3 دقائق</button><a href="/ar/resume/">السيرة كاملة</a></div>
-</section>
-
-<section id="brief" class="wrap" hidden>
-<h2>قائد منتجات يوسّع المنتجات الناشئة، ويقود اليوم المنتج في تطبيق سعودي لتقنية الثروات.</h2>
-<div class="bgrid">
-<div class="panel"><span class="lab">عوائد · الآن</span><span class="n ">3×</span><span class="small">المستخدمون النشطون، مع تضاعف حجم التداول</span></div>
-<div class="panel"><span class="lab">Sllr</span><span class="n ">25×</span><span class="small">المبيعات عبر المنصة في عامين ونصف</span></div>
-<div class="panel"><span class="lab">بوسطة</span><span class="n ">7×</span><span class="small">الإيرادات السنوية خلال أكثر من 4 أعوام، ضمن الفريق</span></div>
-</div>
-<dl class="facts">
-<div><dt class="lab">قبل ذلك</dt><dd>Instabug (الآن Luciq)، ثم ITWORX Education، و7 أعوام في جودة البرمجيات.</dd></div>
-<div><dt class="lab">نقاط القوة</dt><dd>بناء المنتجات بإتقان في التصميم وتركيز على الأعمال. العميل في المركز، والذكاء الاصطناعي جزء من العمل، بعقلية المؤسس.</dd></div>
-<div><dt class="lab">المقر</dt><dd>القاهرة، مصر. ومقر عوائد في الرياض.</dd></div>
-</dl>
-<div class="btns"><a class="btn solid" href="mailto:kamelnabil@gmail.com">راسلني</a><a class="btn" href="/ar/resume/">افتح السيرة الذاتية</a></div>
-</section>
+<section class="brief wrap" id="brief" hidden>
+<h2>النسخة المختصرة</h2>
+<dl>
+<div><dt>الآن</dt><dd>رئيس المنتج في عوائد، تطبيق سعودي لتقنية الثروات.</dd></div>
+<div><dt>سابقًا</dt><dd>بوسطة وSllr، ثم Instabug (الآن Luciq)، وITWORX Education، وسبعة أعوام في جودة البرمجيات.</dd></div>
+<div><dt>المجالات</dt><dd><span class="nb">تقنية الثروات</span>، <span class="nb">الخدمات اللوجستية</span>، <span class="nb">البرمجيات كخدمة</span>، <span class="nb">مزايا الذكاء الاصطناعي</span>، <span class="nb">التقنية المالية</span>، <span class="nb">تقنية التعليم</span>، <span class="nb">التجارة الإلكترونية</span>، <span class="nb">روبوتات المحادثة</span>.</dd></div>
+<div><dt>نقاط القوة</dt><dd>إتقان التصميم، والتركيز على الأعمال، والقرب من العميل، وممارسة الذكاء الاصطناعي يوميًا، وعقلية المؤسس.</dd></div>
+</dl></section>
 
 <div id="story">
-<div id="work"></div>
-<section class="chap wrap" id="awaed">
-<div class="meta rv"><span class="n" style="direction:rtl">2025 – الآن</span><b>عوائد</b><span class="small">رئيس المنتج · الرياض</span></div>
-<div><h2 class="rv">ثلاثة أضعاف المستخدمين النشطين، وضعف حجم التداول.</h2><p class="copy rv">عوائد تطبيق سعودي لتقنية الثروات يجمع الأسهم الأمريكية والسعودية والاكتتابات والذهب والصناديق والودائع لأجل في مكان واحد. أقود استراتيجية المنتج وخارطة الطريق لكل خطوط المنتجات.</p>
-<div class="panel mult rv"><div class="row"><span class="t">المستخدمون النشطون</span><span class="bars grow" aria-hidden="true"><i style="--v:1"></i><i style="--v:3"></i></span><span class="n ">3×</span></div><div class="row"><span class="t">حجم التداول</span><span class="bars grow" aria-hidden="true"><i style="--v:1"></i><i style="--v:2"></i></span><span class="n ">2×</span></div><div class="row"><span class="t">تقييم الشركة خلال عام</span><span class="bars grow" aria-hidden="true"><i style="--v:1"></i><i style="--v:2"></i></span><span class="n ">2×</span></div><div class="key small"><span>قبل</span><span>بعد</span></div></div><div class="figs"><div class="panel fig rv" style="--d:0ms"><span class="lab">ما قبل السوق وبعده</span><span class="n up-count">2.6</span><span class="small">مليار دولار حجم تداول</span></div><div class="panel fig rv" style="--d:90ms"><span class="lab">المستخدمون النشطون</span><span class="n up">▲ 57%</span><span class="small">من التداول قبل السوق وبعده</span></div><div class="panel fig rv" style="--d:180ms"><span class="lab">الاكتتابات الأولية</span><span class="n up-count">5.4</span><span class="small">مليون ر.س اكتتابات سعودية وأمريكية</span></div></div><ul class="did rv"><li>وضعت استراتيجية عوائد+، الاشتراك المميز، وقدت أكثر من 4 مزايا بُنيت له.</li><li>رسمت رؤية عوائد 2.0: منصة قابلة للتوسع بمزايا مدعومة بالذكاء الاصطناعي.</li></ul></div>
-</section><section class="dots" id="sllr"><div class="pin wrap">
-<div>
-<div class="meta rv"><span class="n ">2022 – 2024</span><b>Sllr من بوسطة</b><span class="small">مدير منتجات رئيسي</span></div>
-<h2>كل نقطة متجر يبيع عبر Sllr.</h2>
-<p class="copy">يتيح Sllr للتجار فتح متجر إلكتروني بالدفع والشحن معًا. أخذته من نسخة أولية إلى منتج واسع الانتشار.</p>
-<div class="count"><span id="stores" class="n ">1,004</span><span class="small">متجر نشط</span></div>
-<div class="legend small"><span>73 في البداية</span><span>أُضيفت بعدها</span></div>
-</div>
-<div class="field"><canvas id="field" role="img" aria-label="رسم نقطي: ارتفع عدد المتاجر النشطة من 73 إلى 1,004"></canvas></div>
-</div></section>
-<div class="wrap after"><div class="figs"><div class="panel fig rv" style="--d:0ms"><span class="lab">المبيعات عبر Sllr</span><span class="n move">1.28 <em>→</em> 32.3</span><span class="small">مليون جنيه مصري، 25× في عامين ونصف</span></div><div class="panel fig rv" style="--d:90ms"><span class="lab">الطلبات المشحونة</span><span class="n move">2,601 <em>→</em> 61,310</span><span class="small">23×، بنسبة نجاح 98%</span></div><div class="panel fig rv" style="--d:180ms"><span class="lab">المدفوعات الإلكترونية</span><span class="n move">0 <em>→</em> 1.1</span><span class="small">مليون جنيه مصري، بعد الدفع نقدًا بالكامل</span></div></div><ul class="did rv"><li>بنيت التفعيل والاحتفاظ داخل المنتج، فجاء النمو من استخدامه.</li><li>قدت إعادة بناء الهوية، من الاستراتيجية حتى الإطلاق.</li></ul></div><section class="chap wrap" id="bosta">
-<div class="meta rv"><span class="n ">2020 – 2024</span><b>بوسطة</b><span class="small">مدير مجموعة منتجات</span></div>
-<div><h2 class="rv">خمسة إطلاقات نقلت شركة شحن إلى ما بعد الشحن.</h2><p class="copy rv">توصّل بوسطة طلبات بائعي التجارة الإلكترونية. بنينا الأدوات المحيطة بالتوصيل، وكنت ضمن الفريق الذي حوّلها إلى نمو واتجاه جديد للشركة.</p>
-<ul class="plist"><li class="panel rv"><b>لوحة التحكم</b><span>مكان واحد يدير منه البائعون شحناتهم.</span></li><li class="panel rv"><b>المحفظة</b><span>محفظة رقمية للبائعين.</span></li><li class="panel rv"><b>التحليلات</b><span>بيانات الأداء للبائعين.</span></li><li class="panel rv"><b>بوكس</b><span>الاستيراد من أمريكا والصين ودبي.</span></li><li class="panel rv"><b>كابيتال</b><span>تمويل للتجار.</span></li></ul><div class="figs two"><div class="panel fig rv" style="--d:0ms"><span class="lab">الإيرادات السنوية</span><span class="n up-count">7×</span><span class="small">خلال أكثر من 4 أعوام</span></div><div class="panel fig rv" style="--d:90ms"><span class="lab">المستخدمون النشطون</span><span class="n up-count">8×</span><span class="small">خلال أكثر من 4 أعوام</span></div></div><ul class="did rv"><li>خفّضت تكلفة اكتساب العملاء بمزايا الخدمة الذاتية.</li><li>قدت إعادة بناء هوية بوسطة، من الاستراتيجية حتى الإطلاق.</li></ul></div>
-</section><section class="chap wrap" id="instabug">
-<div class="meta rv"><span class="n ">2017 – 2020</span><b>Instabug، الآن Luciq</b><span class="small">مدير منتجات</span></div>
-<div><h2 class="rv">خط مباشر بين فرق منتجات الجوال ومستخدميها.</h2><p class="copy rv">توفر Instabug تقارير الأعطال ومراقبة الأداء والاستبيانات لتطبيقات منها Figma وLyft وVerizon وPayPal. بنيت خط منتجاتها الموجّه لمديري المنتجات.</p>
-<div class="figs"><div class="panel fig rv" style="--d:0ms"><span class="lab">التطبيقات</span><span class="n up-count">25</span><span class="small">ألف تطبيق على المنصة</span></div><div class="panel fig rv" style="--d:90ms"><span class="lab">الأجهزة</span><span class="n up-count">4+</span><span class="small">مليارات جهاز</span></div><div class="panel fig rv" style="--d:180ms"><span class="lab">النمو السنوي</span><span class="n up-count">3.5×</span><span class="small">في 3 أعوام</span></div></div><ul class="did rv"><li>طوّرت الاستبيانات داخل التطبيق من نسخة أولية إلى جزء أساسي من باقة المؤسسات.</li><li>أطلقت طلبات المزايا، حيث يصوّت المستخدمون على ما يُبنى.</li><li>بنيت فريق الدعم، بخدمة 18 ساعة يوميًا طوال الأسبوع.</li></ul></div>
-</section><section class="chap wrap" id="teacherkit">
-<div class="meta rv"><span class="n ">2015 – 2017</span><b>ITWORX Education</b><span class="small">مدير منتجات</span></div>
-<div><h2 class="rv">من 3 نجوم إلى 4.9، بحل ما كان يزعج المعلمين.</h2><p class="copy rv">يساعد TeacherKit المعلمين على إدارة الصف، ويحوّل MathSprint رياضيات المدرسة إلى لعبة. أصبح التطبيقان ثمانية، واستحوذت عليها مؤسسات تعليمية.</p>
-<div class="panel rate rv"><span class="n"><em>3 →</em> 4.9</span><span class="stars"><svg class="off" viewBox="0 0 210 38" aria-hidden="true"><path transform="translate(0 0)" d="M19 3l4.9 10.2 11.1 1.5-8.1 7.7 2 11.1L19 28.1 9.1 33.5l2-11.1L3 14.7l11.1-1.5z"/><path transform="translate(43 0)" d="M19 3l4.9 10.2 11.1 1.5-8.1 7.7 2 11.1L19 28.1 9.1 33.5l2-11.1L3 14.7l11.1-1.5z"/><path transform="translate(86 0)" d="M19 3l4.9 10.2 11.1 1.5-8.1 7.7 2 11.1L19 28.1 9.1 33.5l2-11.1L3 14.7l11.1-1.5z"/><path transform="translate(129 0)" d="M19 3l4.9 10.2 11.1 1.5-8.1 7.7 2 11.1L19 28.1 9.1 33.5l2-11.1L3 14.7l11.1-1.5z"/><path transform="translate(172 0)" d="M19 3l4.9 10.2 11.1 1.5-8.1 7.7 2 11.1L19 28.1 9.1 33.5l2-11.1L3 14.7l11.1-1.5z"/></svg><svg class="on" viewBox="0 0 210 38" aria-hidden="true"><path transform="translate(0 0)" d="M19 3l4.9 10.2 11.1 1.5-8.1 7.7 2 11.1L19 28.1 9.1 33.5l2-11.1L3 14.7l11.1-1.5z"/><path transform="translate(43 0)" d="M19 3l4.9 10.2 11.1 1.5-8.1 7.7 2 11.1L19 28.1 9.1 33.5l2-11.1L3 14.7l11.1-1.5z"/><path transform="translate(86 0)" d="M19 3l4.9 10.2 11.1 1.5-8.1 7.7 2 11.1L19 28.1 9.1 33.5l2-11.1L3 14.7l11.1-1.5z"/><path transform="translate(129 0)" d="M19 3l4.9 10.2 11.1 1.5-8.1 7.7 2 11.1L19 28.1 9.1 33.5l2-11.1L3 14.7l11.1-1.5z"/><path transform="translate(172 0)" d="M19 3l4.9 10.2 11.1 1.5-8.1 7.7 2 11.1L19 28.1 9.1 33.5l2-11.1L3 14.7l11.1-1.5z"/></svg></span><span class="small">التقييم على App Store</span></div><ul class="did rv"><li>فتحت خارطة طريق عامة ليشارك المعلمون في تحديد القادم.</li><li>زدت التنزيلات عالميًا بالتعريب والترجمة ومركز مساعدة ومقاطع فيديو.</li></ul></div>
-</section><section class="chap wrap" id="quality">
-<div class="meta rv"><span class="n ">2007 – 2015</span><b>ITWORX</b><span class="small">من مهندس جودة إلى قائد الجودة</span></div>
-<div><h2 class="rv">قبل أن أبني المنتجات، كان عملي أن أكتشف أعطالها.</h2><p class="copy rv">أمضيت أكثر من سبعة أعوام في اختبار برمجيات المؤسسات، من مهندس إلى مهندس أول ثم قائد للجودة. لذلك أفكر بعقلية تقنية وأهتم بالتفاصيل التي يلاحظها المستخدم.</p>
-</div>
-</section><section class="sec wrap" id="how"><h2 class="rv">ما أضيفه إلى الفريق</h2><div class="str"><div class="panel rv"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><h3>باني منتجات</h3><p>بنيت منتجات في تقنية الثروات والتقنية المالية واللوجستية والتعليمية وSaaS والتجارة الإلكترونية والروبوتات والذكاء الاصطناعي.</p><p class="proof"><b class="n">25</b><span class="small">منتجًا، من الاستكشاف إلى الإطلاق</span></p></div><div class="panel rv"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17c4 0 4-10 8-10s4 6 8 6"/><path d="M17 10l3 3-3 3"/></svg><h3>إتقان التصميم</h3><p>أهتم بشدة بتجربة بلا تعقيد وبالرحلة من بدايتها إلى نهايتها. رأيت أن التجارب السلسة حقًا هي ما يطلق النمو المدفوع بالمنتج.</p><p class="proof"><b class="n">3 → 4.9</b><span class="small">تقييم TeacherKit على App Store</span></p></div><div class="panel rv"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><h3>التركيز على الأعمال</h3><p>أعمل من الرؤية والمقياس الرئيسي نزولًا إلى التنفيذ، وأربط كل خارطة طريق وكل قرار بنتيجة واضحة قابلة للقياس.</p><p class="proof"><b class="n">25×</b><span class="small">المبيعات عبر Sllr في عامين ونصف</span></p></div><div class="panel rv"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><h3>محورية العميل</h3><p>أعمل عن قرب مع العملاء، وأستخدم آراءهم وسلوكهم لتحسين المنتج وفق احتياجات حقيقية لا افتراضات.</p><p class="proof"><b class="n">18h / 7d</b><span class="small">فريق دعم بنيته في Instabug</span></p></div><div class="panel rv"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l1.8 5.2L19 11l-5.2 1.8L12 18l-1.8-5.2L5 11l5.2-1.8z"/><path d="M19 17v3M17.5 18.5h3"/></svg><h3>الذكاء الاصطناعي أولًا</h3><p>أتعلم وأجرّب يوميًا، وأستخدم الذكاء الاصطناعي في الاستكشاف والتوثيق والتحليل وكتابة الواجهات ومعالجة الآراء والنماذج الأولية، وفي المنتجات نفسها.</p><p class="proof"><b class="n">2</b><span class="small">ميزتا ذكاء اصطناعي في قائمة المنتجات أدناه</span></p></div><div class="panel rv"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 5h12l-3 4 3 4H6"/></svg><h3>عقلية المؤسس</h3><p>أعمل كمؤسس، وأهتم بعمق بالمنتج وعملائه ونتائجه على المدى الطويل. وأقدّم أفضل ما لدي في بيئات الثقة العالية.</p><p class="proof"><b class="n">2×</b><span class="small">تقييم عوائد خلال عام</span></p></div></div></section><section class="sec wrap" id="products"><h2 class="rv">25 منتجًا، من الاستكشاف إلى الإطلاق</h2>
-<p class="sub rv">مرتبة بحسب المجال. ما يحمل علامة «استكشاف» أفكار بحثتها وصغتها قبل البناء.</p>
-<div class="doms"><div class="panel rv"><h3>تقنية الثروات</h3><ul><li>منصة عوائد</li><li>عوائد ويب</li><li>محفظة عوائد</li><li>الاكتتابات الأولية</li><li>الودائع لأجل</li><li>نسخ التداول<span class=tag>استكشاف</span></li><li>التداول الاجتماعي<span class=tag>استكشاف</span></li><li>الذهب<span class=tag>استكشاف</span></li><li>الأسواق الخاصة<span class=tag>استكشاف</span></li></ul></div><div class="panel rv"><h3>الخدمات اللوجستية</h3><ul><li>لوحة تحكم بوسطة</li><li>تحليلات بوسطة</li><li>بوسطة بوكس</li><li>تطبيق Soho للجوال</li></ul></div><div class="panel rv"><h3>البرمجيات كخدمة</h3><ul><li>استبيانات Instabug</li><li>طلبات المزايا في Instabug</li><li>Sllr SaaS</li><li>عوائد برو</li></ul></div><div class="panel rv"><h3>مزايا الذكاء الاصطناعي</h3><ul><li>التحليل الأساسي للأسهم</li><li>هل تناسبني هذه الصفقة؟</li></ul></div><div class="panel rv"><h3>التقنية المالية</h3><ul><li>محفظة بوسطة</li><li>بوسطة كابيتال</li></ul></div><div class="panel rv"><h3>تقنية التعليم</h3><ul><li>TeacherKit</li><li>MathSprint</li></ul></div><div class="panel rv"><h3>التجارة الإلكترونية</h3><ul><li>Sllr</li></ul></div><div class="panel rv"><h3>روبوتات المحادثة</h3><ul><li>Sllr Chat: إنشاء الطلبات من المحادثات</li></ul></div></div></section>
-</div>
-<section class="contact wrap" id="contact">
-<h2>لنتحدث عن المنتجات.</h2>
-<p class="sub">أقدّم أفضل ما لدي في فرق تقوم على الثقة، حيث أتولى الرؤية وأُقاس بالنتيجة.</p>
-<div class="btns"><a class="btn solid" href="mailto:kamelnabil@gmail.com" dir="ltr">kamelnabil@gmail.com</a><button class="btn" id="copy" data-email="kamelnabil@gmail.com" data-done="تم النسخ"><span aria-live="polite">نسخ البريد</span></button><a class="btn" href="https://linkedin.com/in/kamel-nabil" target="_blank" rel="noopener">LinkedIn</a></div>
-<a class="txt" href="/ar/resume/">اقرأ السيرة الذاتية كاملة<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<section class="strengths wrap" id="strengths"><h2 class="rv">ما أقدّمه</h2><ul><li class="st on"><button aria-expanded="true" aria-controls="st0"><span>باني منتجات</span></button><div class="st-b" id="st0"><p>بنيت منتجات في تقنية الثروات والتقنية المالية واللوجستية والتعليمية وSaaS والتجارة الإلكترونية والروبوتات والذكاء الاصطناعي، من الاستكشاف إلى الإطلاق.</p></div></li><li class="st"><button aria-expanded="false" aria-controls="st1"><span>إتقان التصميم</span></button><div class="st-b" id="st1"><p>أهتم بشدة بتجربة بلا تعقيد وبالرحلة من بدايتها إلى نهايتها. رأيت أن التجارب السلسة حقًا هي ما يطلق النمو المدفوع بالمنتج.</p></div></li><li class="st"><button aria-expanded="false" aria-controls="st2"><span>التركيز على الأعمال</span></button><div class="st-b" id="st2"><p>أعمل من الرؤية والمقياس الرئيسي نزولًا إلى التنفيذ، وأربط كل خارطة طريق وكل قرار بنتائج أعمال واضحة قابلة للقياس.</p></div></li><li class="st"><button aria-expanded="false" aria-controls="st3"><span>محورية العميل</span></button><div class="st-b" id="st3"><p>أعمل عن قرب مع العملاء، وأستخدم آراءهم وسلوكهم لتحسين المنتج وفق احتياجات حقيقية لا افتراضات.</p></div></li><li class="st"><button aria-expanded="false" aria-controls="st4"><span>الذكاء الاصطناعي أولًا</span></button><div class="st-b" id="st4"><p>أتعلم وأجرّب يوميًا، وأستخدم الذكاء الاصطناعي في الاستكشاف والتوثيق والتحليل وكتابة الواجهات ومعالجة الآراء والنماذج الأولية، وفي المنتجات نفسها.</p></div></li><li class="st"><button aria-expanded="false" aria-controls="st5"><span>عقلية المؤسس</span></button><div class="st-b" id="st5"><p>أعمل كمؤسس، وأهتم بعمق بالمنتج والعملاء والنتائج على المدى الطويل. وأقدّم أفضل ما لدي في بيئات الثقة العالية.</p></div></li></ul></section>
+<section class="products" id="products"><div class="wrap"><div class="p-h"><h2 class="rv">25 منتجًا، من الاستكشاف إلى الإطلاق</h2>
+<p class="rv">ثمانية مجالات، ولكل منها منتج صغير يمكنك تجربته. هي نماذج توضيحية لهذه الصفحة وليست شاشات حقيقية.</p></div>
+<div class="deck"><article class="card" style="--i:0;--k:#0e5c46;--on:#fff"><div class="in"><div class="c-t"><h3>تقنية الثروات</h3><p>الاستثمار في الأسهم والاكتتابات والذهب والودائع من تطبيق واحد.</p><ul><li>منصة عوائد</li><li>عوائد ويب</li><li>محفظة عوائد</li><li>الاكتتابات الأولية</li><li>الودائع لأجل</li><li>نسخ التداول <em>استكشاف</em></li><li>التداول الاجتماعي <em>استكشاف</em></li><li>الذهب <em>استكشاف</em></li><li>الأسواق الخاصة <em>استكشاف</em></li></ul></div><div class="c-u"><div class="ui" data-ui="ipo"><p class="u-h">اكتتاب جديد</p>
+<p class="u-s">كم سهمًا تريد؟</p>
+<div class="step"><button data-d="-10" aria-label="أسهم أقل">−</button><output class="big num">20</output><button data-d="10" aria-label="أسهم أكثر">+</button></div>
+<p class="row"><span>المبلغ</span><span><b class="num" data-total>500</b> ر.س</span></p>
+<button class="cta" data-done="تم الاكتتاب">اكتتب</button></div></div></div></article>
+<article class="card" style="--i:1;--k:#ff6b4a;--on:#1c0a05"><div class="in"><div class="c-t"><h3>الخدمات اللوجستية</h3><p>الشحن والاستيراد وبيانات الأداء للبائعين عبر الإنترنت.</p><ul><li>لوحة تحكم بوسطة</li><li>تحليلات بوسطة</li><li>بوسطة بوكس</li><li>تطبيق Soho للجوال</li></ul></div><div class="c-u"><div class="ui" data-ui="ship"><p class="u-h">الطلب في الطريق</p>
+<ol class="track"><li class=on>تم الاستلام</li><li>في الطريق</li><li>خرج للتوصيل</li><li>تم التوصيل</li></ol>
+<button class="cta" data-again="أرسل طلبًا آخر">حرّك الشحنة</button></div></div></div></article>
+<article class="card" style="--i:2;--k:#5b3df5;--on:#fff"><div class="in"><div class="c-t"><h3>البرمجيات كخدمة</h3><p>أدوات تساعد الفرق على الاستماع للمستخدمين والنمو بالاشتراكات.</p><ul><li>استبيانات Instabug</li><li>طلبات المزايا في Instabug</li><li>Sllr SaaS</li><li>عوائد برو</li></ul></div><div class="c-u"><div class="ui" data-ui="vote"><p class="u-h">ماذا نبني بعد ذلك؟</p>
+<ul class="votes"><li><button aria-pressed="false" aria-label="صوّت لـ الوضع الداكن"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 7l5-5 5 5"/></svg><b class="num">41</b></button><span>الوضع الداكن</span></li><li><button aria-pressed="false" aria-label="صوّت لـ العمل دون اتصال"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 7l5-5 5 5"/></svg><b class="num">40</b></button><span>العمل دون اتصال</span></li><li><button aria-pressed="false" aria-label="صوّت لـ ملخص أسبوعي"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 7l5-5 5 5"/></svg><b class="num">38</b></button><span>ملخص أسبوعي</span></li></ul><p class="u-s">صوّت وشاهد القائمة تعيد ترتيب نفسها.</p></div></div></div></article>
+<article class="card" style="--i:3;--k:#17171f;--on:#fff"><div class="in"><div class="c-t"><h3>مزايا الذكاء الاصطناعي</h3><p>تحويل بيانات الاستثمار المعقدة إلى إجابة يفهمها الناس.</p><ul><li>التحليل الأساسي للأسهم</li><li>هل تناسبني هذه الصفقة؟</li></ul></div><div class="c-u"><div class="ui" data-ui="fit"><p class="u-h">هل تناسبني هذه الصفقة؟</p>
+<div class="chips" role="group" aria-label="هدفك"><button aria-pressed="true" data-fit="82" data-say="مناسبة جدًا. النمو هو هدف هذه الصفقة.">نمو طويل الأجل</button><button aria-pressed="false" data-fit="46" data-say="مناسبة جزئيًا. توزع أرباحًا لكن ليس كثيرًا.">دخل منتظم</button><button aria-pressed="false" data-fit="18" data-say="غالبًا لا. قد يتقلب السعر كثيرًا.">مخاطر منخفضة</button></div>
+<div class="fit" aria-hidden="true"><i style="width:82%"></i></div>
+<p class="say" aria-live="polite">مناسبة جدًا. النمو هو هدف هذه الصفقة.</p></div></div></div></article>
+<article class="card" style="--i:4;--k:#1f5fff;--on:#fff"><div class="in"><div class="c-t"><h3>التقنية المالية</h3><p>محافظ وتمويل يحافظان على حركة أموال التاجر.</p><ul><li>محفظة بوسطة</li><li>بوسطة كابيتال</li></ul></div><div class="c-u"><div class="ui" data-ui="cash"><p class="u-s">رصيد المحفظة</p>
+<p class="bal"><output class="big num">4,850</output> جنيه</p>
+<ul class="moves"><li><span>طلب مدفوع</span><span class="num">▲ 350</span></li></ul>
+<button class="cta" data-label="سحب" data-reset="ابدأ من جديد">اسحب 1,000</button></div></div></div></article>
+<article class="card" style="--i:5;--k:#ffcf40;--on:#201800"><div class="in"><div class="c-t"><h3>تقنية التعليم</h3><p>إدارة الصف للمعلمين، ورياضيات تشبه اللعب.</p><ul><li>TeacherKit</li><li>MathSprint</li></ul></div><div class="c-u"><div class="ui" data-ui="seats"><p class="u-h">من حضر اليوم؟</p>
+<div class="seats"><button aria-pressed="true">منى</button><button aria-pressed="false">علي</button><button aria-pressed="false">سارة</button><button aria-pressed="true">عمر</button><button aria-pressed="false">نور</button><button aria-pressed="false">آدم</button><button aria-pressed="false">ليلى</button><button aria-pressed="false">كريم</button></div><p class="row" aria-live="polite"><span>الحاضرون</span><b class="num" dir="ltr"><span data-n>2</span> / 8</b></p></div></div></div></article>
+<article class="card" style="--i:6;--k:#b9ecd2;--on:#06281c"><div class="in"><div class="c-t"><h3>التجارة الإلكترونية</h3><p>متجر إلكتروني بالدفع والشحن جاهزين.</p><ul><li>Sllr</li></ul></div><div class="c-u"><div class="ui" data-ui="shop" style="--c:#ff6b4a"><div class="store"><p>متجرك</p><div><i></i><i></i><i></i></div></div>
+<p class="row"><span>اختر لونًا</span><span class="sw"><button style="--c:#ff6b4a" aria-pressed="true" aria-label="مرجاني"></button><button style="--c:#1f6bff" aria-pressed="false" aria-label="أزرق"></button><button style="--c:#0e5c46" aria-pressed="false" aria-label="أخضر"></button><button style="--c:#5b3df5" aria-pressed="false" aria-label="بنفسجي"></button></span></p>
+<button class="cta" data-done="متجرك مفتوح الآن">افتح المتجر</button></div></div></div></article>
+<article class="card" style="--i:7;--k:#a9dcff;--on:#061f33"><div class="in"><div class="c-t"><h3>روبوتات المحادثة</h3><p>محادثات تتحول إلى طلبات دون إعادة كتابة.</p><ul><li>Sllr Chat: إنشاء الطلبات من المحادثات</li></ul></div><div class="c-u"><div class="ui chat" data-ui="chat"><p class="b them">مرحبًا! هل القميص الأزرق متوفر بمقاس وسط؟</p>
+<p class="b me">نعم، متوفر. هل أرسله لك؟</p><p class="b them">نعم من فضلك</p>
+<div class="b order" aria-live="polite" hidden><b>تم إنشاء الطلب</b><span>قميص أزرق، وسط</span></div>
+<button class="cta" data-again="ابدأ من جديد">حوّل المحادثة إلى طلب</button></div></div></div></article>
+</div></div></section>
+<section class="exp wrap" id="experience"><h2 class="rv">أين عملت</h2><details class="xp" open><summary><span class="x-p">يناير 2025 – الآن</span><span class="x-c">عوائد</span><span class="x-r">رئيس المنتج</span><i aria-hidden="true"></i></summary>
+<div class="x-b"><div><p class="ctx">تطبيق سعودي لتقنية الثروات: أسهم أمريكية وسعودية واكتتابات وذهب وصناديق استثمار وودائع لأجل في منصة واحدة.</p><ul class="wins"><li>3× المستخدمون النشطون</li><li>2× حجم التداول</li><li>2× التقييم في عام</li><li>2.6 مليار دولار تداول قبل السوق وبعده</li><li>5.4 مليون ر.س اكتتابات</li></ul></div><ul class="did"><li>قدت استراتيجية المنتج في عوائد ومكانته أمام المنافسين المحليين والعالميين في سوق تقنية الثروات الخليجي</li><li>وضعت خارطة الطريق لكل خطوط المنتجات نحو مقياس رئيسي واحد</li><li>وضعت استراتيجية عوائد+، نموذج اشتراك مميز للإيرادات والاحتفاظ، وقدت أكثر من 4 مزايا لمشتركيه</li><li>رسمت رؤية عوائد 2.0 لقابلية التوسع ومزايا الذكاء الاصطناعي</li><li>أطلقت الاكتتابات الأولية للسوقين السعودي والأمريكي، بقيمة 5.4 مليون ر.س</li><li>قدت التداول قبل السوق وبعده: 2.6 مليار دولار حجم تداول وزيادة 57% في المستخدمين النشطين</li></ul></div></details>
+<details class="xp"><summary><span class="x-p">مايو 2022 – ديسمبر 2024</span><span class="x-c">Sllr من بوسطة</span><span class="x-r">مدير منتجات رئيسي</span><i aria-hidden="true"></i></summary>
+<div class="x-b"><div><p class="ctx">منصة تجارة إلكترونية تتيح للتجار إطلاق متاجرهم بالدفع والشحن. ويربط Sllr Chat قوائم المنتجات بصندوق رسائل Meta وينشئ الطلبات من المحادثات.</p><ul class="wins"><li>25× إجمالي المبيعات</li><li>من 73 إلى 1,004 متاجر نشطة</li><li>23× الطلبات المشحونة</li><li>1.1 مليون جنيه مصري مدفوعات إلكترونية</li></ul></div><ul class="did"><li>أخذت Sllr من نسخة أولية إلى منتج واسع الانتشار، ونمت المبيعات من 1.28 إلى 32.3 مليون جنيه مصري في عامين ونصف</li><li>رفعت المتاجر النشطة من 73 إلى 1,004 عبر حلقات تفعيل واحتفاظ يقودها المنتج</li><li>حوّلت المدفوعات من الدفع نقدًا بالكامل إلى 1.1 مليون جنيه مصري إلكترونيًا</li><li>رفعت الطلبات المشحونة من 2,601 إلى 61,310 بنسبة نجاح 98%</li><li>قدت إعادة بناء هوية Sllr، استراتيجيةً وتنفيذًا</li></ul></div></details>
+<details class="xp"><summary><span class="x-p">أكتوبر 2020 – ديسمبر 2024</span><span class="x-c">بوسطة</span><span class="x-r">مدير مجموعة منتجات</span><i aria-hidden="true"></i></summary>
+<div class="x-b"><div><p class="ctx">شركة لوجستية توفر لبائعي التجارة الإلكترونية الشحن والتخزين والتجهيز ومحفظة رقمية وتحليلات وتمويلًا ومنصة تجارة مجانية.</p><ul class="wins"><li>7× الإيرادات السنوية</li><li>8× المستخدمون النشطون</li><li>إطلاق 5 منتجات</li></ul></div><ul class="did"><li>أطلقت لوحة التحكم والمحفظة والتحليلات وبوكس (الاستيراد من أمريكا والصين ودبي) وكابيتال (تمويل التجار)</li><li>حسّنت تكلفة اكتساب العملاء بمزايا الخدمة الذاتية</li><li>ضمن الفريق الذي نمّى الإيرادات السنوية 7× والمستخدمين النشطين 8× خلال أكثر من 4 أعوام</li><li>شاركت في تغيير اتجاه الشركة نحو تقييم أعلى</li><li>قدت إعادة بناء هوية بوسطة، استراتيجيةً وتنفيذًا</li></ul></div></details>
+<details class="xp"><summary><span class="x-p">أغسطس 2017 – أبريل 2020</span><span class="x-c">Luciq (سابقًا Instabug)</span><span class="x-r">مدير منتجات</span><i aria-hidden="true"></i></summary>
+<div class="x-b"><div><p class="ctx">منصة لتقارير الأعطال ومراقبة الأداء والاستبيانات داخل التطبيقات، تستخدمها تطبيقات منها Figma وLyft وVerizon وPayPal.</p><ul class="wins"><li>3.5× نمو سنوي في 3 أعوام</li><li>25 ألف تطبيق</li><li>أكثر من 4 مليارات جهاز</li></ul></div><ul class="did"><li>بنيت خط منتجات جديدًا لمديري منتجات الجوال</li><li>طوّرت الاستبيانات من نسخة أولية إلى منتج أساسي في باقة المؤسسات</li><li>أطلقت منتجًا جديدًا: التصويت على طلبات المزايا</li><li>بنيت فريق دعم العملاء (18 ساعة، 7 أيام) ومركز المساعدة ومقاطع المنتج والتوثيق</li></ul></div></details>
+<details class="xp"><summary><span class="x-p">يناير 2015 – يوليو 2017</span><span class="x-c">ITWORX Education</span><span class="x-r">مدير منتجات</span><i aria-hidden="true"></i></summary>
+<div class="x-b"><div><p class="ctx">TeacherKit (إدارة الصف) وMathSprint (رياضيات مدرسية بأسلوب اللعب)، استحوذت عليهما مؤسسات تعليمية.</p><ul class="wins"><li>تقييم App Store من 3 إلى 4.9</li><li>من تطبيقين إلى 8</li></ul></div><ul class="did"><li>رفعت التقييم من 3 إلى 4.9 بحل أبرز مشكلات المستخدمين</li><li>زدت استخدام المزايا واكتساب المستخدمين والتنزيلات العالمية بقاعدة معرفة ومكتبة فيديو وتوطين</li><li>أضفت خارطة طريق عامة لجمع الآراء وتوجيه المنتج</li></ul></div></details>
+<details class="xp"><summary><span class="x-p">أكتوبر 2007 – يناير 2015</span><span class="x-c">ITWORX</span><span class="x-r">هندسة جودة البرمجيات</span><i aria-hidden="true"></i></summary>
+<div class="x-b"><div><p class="ctx">اختبار البرمجيات في عدة مشاريع للمؤسسات.</p></div><ul class="did"><li>تدرجت من مهندس جودة إلى مهندس أول ثم قائد للجودة، في حالات الاختبار وخططه واستراتيجية الجودة</li><li>الأساس الذي بنى عقلية منتج تقنية محورها المستخدم</li></ul></div></details>
 </section>
+</div>
+
+<section class="contact" id="contact"><div class="wrap">
+<h2>لنتحدث عن المنتجات.</h2>
+<a class="mail" href="mailto:kamelnabil@gmail.com" dir="ltr">kamelnabil@gmail.com</a>
+<div class="btns"><button class="btn" id="copy" data-email="kamelnabil@gmail.com" data-done="تم النسخ"><span aria-live="polite">نسخ البريد</span></button><a class="btn" href="https://linkedin.com/in/kamel-nabil" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="/ar/resume/">السيرة كاملة</a></div>
+</div></section>
 </main>
-<footer><div class="wrap small"><span>كامل نبيل · رئيس المنتج</span><span>القاهرة، مصر</span></div></footer>
+<footer><div class="wrap"><span>كامل نبيل · القاهرة، مصر</span><a class="ln" href="/interactive-resume/" hreflang="en">السيرة التفاعلية، النسخة الأصلية (بالإنجليزية)</a></div></footer>
 <script src="/assets/site.js" defer></script>
 <script src="https://kamelnabil.com/notify.js" defer></script>
 </body>

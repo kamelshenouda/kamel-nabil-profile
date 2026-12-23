@@ -6,12 +6,12 @@ const ROOT = path.join(__dirname, '..');
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2' };
 
 const og = (ar) => `<!doctype html><html lang="${ar ? 'ar' : 'en'}" dir="${ar ? 'rtl' : 'ltr'}"><link rel="stylesheet" href="/assets/site.css"><style>
-body{width:1200px;height:630px;min-height:0;display:grid;grid-template-columns:1fr 430px;gap:56px;padding:64px;align-items:center;overflow:hidden}
-h1{font-size:${ar ? 56 : 54}px!important}.lab{font-size:${ar ? 22 : 16}px!important;margin-bottom:22px}
-p.s{font-size:27px;color:var(--sub);margin-top:26px}img{width:430px;height:502px;object-fit:cover;object-position:50% 20%;border-radius:12px;border:1px solid var(--line)}</style>
-<body><div><p class="lab">${ar ? 'كامل نبيل · رئيس المنتج في عوائد' : 'Kamel Nabil · Head of Product, Awaed'}</p>
-<h1>${ar ? 'آخذ المنتجات من نسختها الأولى إلى نموٍّ حقيقي.' : 'I take products from first version to real growth.'}</h1>
-<p class="s">${ar ? '25 منتجًا، من الاستكشاف إلى الإطلاق' : '25 products, from discovery to launch'}</p></div><img src="/assets/kamel-1000.webp"></body></html>`;
+body{width:1200px;height:630px;background:#0e5c46;color:#fff;overflow:hidden;position:relative}
+div{position:absolute;inset-inline-start:64px;top:50%;transform:translateY(-50%);width:640px}
+h1{font-size:${ar ? 78 : 92}px!important}p{font-size:28px!important;margin-top:28px;line-height:1.45}
+img{position:absolute;height:690px;bottom:-104px;inset-inline-end:-70px}</style>
+<body><img src="/assets/kamel-cutout.webp"><div><h1>${ar ? 'أبني منتجات للناس.' : 'I build products for people.'}</h1>
+<p>${ar ? 'كامل نبيل، باني منتجات.<br>25 منتجًا في 8 مجالات.' : 'Kamel Nabil, product builder.<br>25 products across 8 domains.'}</p></div></body></html>`;
 
 (async () => {
   const server = http.createServer((req, res) => {

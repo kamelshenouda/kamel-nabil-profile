@@ -6,10 +6,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>
 document.documentElement.classList.add('js');
-(function () {
-  var t; try { t = localStorage.getItem('kn-theme'); } catch (e) {}
-  document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-})();
 </script>
 <!-- Google Analytics: runs only on kamelnabil.com and its subdomains -->
 <script>
@@ -24,8 +20,8 @@ if (/(^|\.)kamelnabil\.com$/.test(location.hostname)) {
   gtag('config', 'G-SQX5JZP3MM');
 }
 </script>
-<title>Kamel Nabil: Head of Product</title>
-<meta name="description" content="Head of Product at Awaed. 19+ years in software, 12 in product, 25 products from discovery to launch, across 8 domains.">
+<title>Kamel Nabil: Product Builder</title>
+<meta name="description" content="Product builder and Head of Product. 19+ years in software, 25 products from discovery to launch, across 8 domains.">
 <link rel="canonical" href="https://kamelnabil.com/">
 <link rel="alternate" hreflang="en" href="https://kamelnabil.com/">
 <link rel="alternate" hreflang="ar" href="https://kamelnabil.com/ar/">
@@ -33,19 +29,19 @@ if (/(^|\.)kamelnabil\.com$/.test(location.hostname)) {
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#0a0a0b">
+<meta name="theme-color" content="#0e5c46">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Kamel Nabil">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Kamel Nabil: Head of Product">
-<meta property="og:description" content="Head of Product at Awaed. 19+ years in software, 12 in product, 25 products from discovery to launch, across 8 domains.">
+<meta property="og:title" content="Kamel Nabil: Product Builder">
+<meta property="og:description" content="Product builder and Head of Product. 19+ years in software, 25 products from discovery to launch, across 8 domains.">
 <meta property="og:url" content="https://kamelnabil.com/">
 <meta property="og:image" content="https://kamelnabil.com/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Kamel Nabil, Head of Product at Awaed">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="/assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/host-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": {"@type": "Person", "name": "Kamel Nabil", "alternateName": "كامل نبيل", "jobTitle": "Head of Product", "url": "https://kamelnabil.com/", "image": "https://kamelnabil.com/assets/kamel-1000.jpg", "sameAs": ["https://linkedin.com/in/kamel-nabil"], "worksFor": {"@type": "Organization", "name": "Awaed"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Ain Shams University"}, "address": {"@type": "PostalAddress", "addressLocality": "Cairo", "addressCountry": "EG"}}}</script>
 </head>
@@ -53,88 +49,82 @@ if (/(^|\.)kamelnabil\.com$/.test(location.hostname)) {
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="wrap">
 <a class="brand" href="/">Kamel Nabil</a>
-<nav style="display:contents" aria-label="Main"><a class="l" href="#work">Work</a><a class="l" href="#products">Products</a><a class="l keep" href="/resume/">Resume</a><a class="l" href="#contact">Contact</a></nav>
-<div class="tools"><a class="tool" href="/ar/" lang="ar" hreflang="ar" aria-label="النسخة العربية">ع</a><button class="tool" id="theme" aria-label="Switch light or dark theme"><svg class="i moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg><svg class="i sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M18.4 5.6l-1.1 1.1M6.7 17.3l-1.1 1.1"/></svg></button></div>
+<nav style="display:contents" aria-label="Main"><a class="l" href="#strengths">Strengths</a><a class="l" href="#products">Products</a><a class="l" href="#experience">Experience</a><a class="l keep" href="/resume/">Resume</a><a class="l" href="#contact">Contact</a></nav>
+<div class="tools"><a class="tool" href="/ar/" lang="ar" hreflang="ar" aria-label="النسخة العربية">ع</a></div>
 </div></header>
 <main id="main">
-<section class="hero wrap">
-<div>
-<p class="lab rv">Head of Product at Awaed</p>
-<h1 class="rv" style="--d:90ms">I take products from first version to real growth.</h1>
-<p class="lead rv" style="--d:180ms">I’m <strong>Kamel Nabil</strong>, a product builder with 19+ years in software, 12 of them in product. I’ve worked on 25 products, from discovery to launch, across 8 domains. I started in quality engineering, so I still look for what breaks first.</p>
-<div class="btns rv" style="--d:270ms"><a class="btn solid" href="#work">See the work</a><a class="btn" href="#contact">Get in touch</a></div>
+<section class="hero" id="hero"><div class="wrap">
+<div class="h-t">
+<h1 aria-label="I build products for people."><span aria-hidden="true"><span class="l1">I build products for</span><span class="cyc" id="cyc"><span class="w on" data-bg="#0e5c46" data-ink="#fff">investors.</span><span class="w" data-bg="#ff6b4a" data-ink="#1c0a05">merchants.</span><span class="w" data-bg="#5b3df5" data-ink="#fff">app teams.</span><span class="w" data-bg="#ffcf40" data-ink="#201800">teachers.</span><span class="w" data-bg="#1f5fff" data-ink="#fff">online sellers.</span><span class="w" data-bg="#0e5c46" data-ink="#fff">people.</span></span></span></h1>
+<p class="lead">I’m Kamel Nabil, a product builder and Head of Product. In 19+ years in software I’ve worked on 25 products, from discovery to launch, across 8 domains.</p>
+<div class="time" id="time"><span id="tq">How long do you have?</span><div class="seg" role="group" aria-labelledby="tq"><button data-view="brief" aria-pressed="false">30 seconds</button><button data-view="story" aria-pressed="true">3 minutes</button><a href="/resume/">Full resume</a></div></div>
 </div>
-<div class="stage rv" style="--d:180ms">
-<div class="portrait"><img src="/assets/kamel-1000.webp" srcset="/assets/kamel-560.webp 560w,/assets/kamel-1000.webp 1000w" sizes="(max-width:900px) 90vw,480px" width="1000" height="1000" decoding="async" fetchpriority="high" alt="Portrait of Kamel Nabil"></div>
-<div class="float a"><span class="small">Sllr active stores, up from 73</span><span class="n up-count">1,004</span><div class="mini" aria-hidden="true"><i></i><i></i></div></div>
-<div class="float b"><div lang="ar" dir="rtl"><span class="n up-count">25</span><span class="small" style="font-family:Cairo,sans-serif">منتجًا، من الاستكشاف إلى الإطلاق</span></div></div>
-</div>
-</section>
+<div class="h-p"><img src="/assets/kamel-cutout.webp" srcset="/assets/kamel-cutout-760.webp 760w,/assets/kamel-cutout.webp 1300w" sizes="(max-width:900px) 100vw,50vw" width="1300" height="1300" fetchpriority="high" alt="Kamel Nabil, smiling, in a white shirt"></div>
+</div></section>
 
-<section class="time wrap" aria-label="Reading time">
-<h2>How long do you have?</h2>
-<div class="seg"><button data-view="brief" aria-pressed="false">30 seconds</button><button data-view="story" aria-pressed="true">3 minutes</button><a href="/resume/">Full resume</a></div>
-</section>
-
-<section id="brief" class="wrap" hidden>
-<h2>Product leader who scales early products, now running product at a Saudi wealth-tech app.</h2>
-<div class="bgrid">
-<div class="panel"><span class="lab">Awaed · now</span><span class="n ">3×</span><span class="small">active users, with trading volume doubled</span></div>
-<div class="panel"><span class="lab">Sllr</span><span class="n ">25×</span><span class="small">sales through the platform in 2.5 years</span></div>
-<div class="panel"><span class="lab">Bosta</span><span class="n ">7×</span><span class="small">annual revenue over 4+ years, as part of the team</span></div>
-</div>
-<dl class="facts">
-<div><dt class="lab">Before that</dt><dd>Instabug (now Luciq), ITWORX Education, and 7 years in software quality.</dd></div>
-<div><dt class="lab">Strongest at</dt><dd>Building products with design craft and a business focus. Customer-centric, AI-native, with a founder mindset.</dd></div>
-<div><dt class="lab">Based in</dt><dd>Cairo, Egypt. Awaed is in Riyadh.</dd></div>
-</dl>
-<div class="btns"><a class="btn solid" href="mailto:kamelnabil@gmail.com">Email me</a><a class="btn" href="/resume/">Open the resume</a></div>
-</section>
+<section class="brief wrap" id="brief" hidden>
+<h2>The short version</h2>
+<dl>
+<div><dt>Now</dt><dd>Head of Product at Awaed, a Saudi wealth-tech app.</dd></div>
+<div><dt>Before</dt><dd>Bosta and Sllr, Instabug (now Luciq), ITWORX Education, and seven years in software quality.</dd></div>
+<div><dt>Domains</dt><dd><span class="nb">Wealth-tech</span>, <span class="nb">Logistics</span>, <span class="nb">SaaS</span>, <span class="nb">AI features</span>, <span class="nb">Fintech</span>, <span class="nb">Edtech</span>, <span class="nb">E-commerce</span>, <span class="nb">Chatbots</span>.</dd></div>
+<div><dt>Strengths</dt><dd>Design craft, business focus, customer closeness, daily AI practice and a founder mindset.</dd></div>
+</dl></section>
 
 <div id="story">
-<div id="work"></div>
-<section class="chap wrap" id="awaed">
-<div class="meta rv"><span class="n" style="direction:ltr">2025 – now</span><b>Awaed</b><span class="small">Head of Product · Riyadh</span></div>
-<div><h2 class="rv">Three times the active users, twice the trading.</h2><p class="copy rv">Awaed is a Saudi wealth-tech app: US and Saudi stocks, IPOs, gold, funds and time deposits in one place. I lead product strategy and the roadmap for every product line.</p>
-<div class="panel mult rv"><div class="row"><span class="t">Active users</span><span class="bars grow" aria-hidden="true"><i style="--v:1"></i><i style="--v:3"></i></span><span class="n ">3×</span></div><div class="row"><span class="t">Trading volume</span><span class="bars grow" aria-hidden="true"><i style="--v:1"></i><i style="--v:2"></i></span><span class="n ">2×</span></div><div class="row"><span class="t">Company valuation, in one year</span><span class="bars grow" aria-hidden="true"><i style="--v:1"></i><i style="--v:2"></i></span><span class="n ">2×</span></div><div class="key small"><span>Before</span><span>After</span></div></div><div class="figs"><div class="panel fig rv" style="--d:0ms"><span class="lab">Pre and post-market</span><span class="n up-count">$2.6B</span><span class="small">trading volume</span></div><div class="panel fig rv" style="--d:90ms"><span class="lab">Active users</span><span class="n up">▲ 57%</span><span class="small">from pre and post-market trading</span></div><div class="panel fig rv" style="--d:180ms"><span class="lab">IPO Access</span><span class="n up-count"><span class="cur">SAR</span> 5.4M</span><span class="small">in subscriptions, Saudi and US</span></div></div><ul class="did rv"><li>Defined Awaed+, the premium subscription, and led the 4+ features built for it.</li><li>Set the Awaed 2.0 vision: a platform that scales, with AI-powered features.</li></ul></div>
-</section><section class="dots" id="sllr"><div class="pin wrap">
-<div>
-<div class="meta rv"><span class="n ">2022 – 2024</span><b>Sllr by Bosta</b><span class="small">Principal Product Manager</span></div>
-<h2>Every dot is a store selling on Sllr.</h2>
-<p class="copy">Sllr lets merchants open an online store with payments and shipping built in. I took it from an MVP to a scaled product.</p>
-<div class="count"><span id="stores" class="n ">1,004</span><span class="small">active stores</span></div>
-<div class="legend small"><span>73 at the start</span><span>Added since</span></div>
-</div>
-<div class="field"><canvas id="field" role="img" aria-label="Dot chart: active stores grew from 73 to 1,004"></canvas></div>
-</div></section>
-<div class="wrap after"><div class="figs"><div class="panel fig rv" style="--d:0ms"><span class="lab">Sales through Sllr (GMV)</span><span class="n move"><span class="cur">EGP</span> 1.28M <em>→</em> 32.3M</span><span class="small">25× in 2.5 years</span></div><div class="panel fig rv" style="--d:90ms"><span class="lab">Orders shipped</span><span class="n move">2,601 <em>→</em> 61,310</span><span class="small">23×, with a 98% success rate</span></div><div class="panel fig rv" style="--d:180ms"><span class="lab">Online payments</span><span class="n move"><span class="cur">EGP</span> 0 <em>→</em> 1.1M</span><span class="small">from 100% cash on delivery</span></div></div><ul class="did rv"><li>Built activation and retention into the product, so growth came from using it.</li><li>Led the rebrand, from strategy to launch.</li></ul></div><section class="chap wrap" id="bosta">
-<div class="meta rv"><span class="n ">2020 – 2024</span><b>Bosta</b><span class="small">Group Product Manager</span></div>
-<div><h2 class="rv">Five launches that took a shipping company beyond shipping.</h2><p class="copy rv">Bosta delivers for e-commerce sellers. We built the tools around the delivery, and I was part of the team that turned that into growth and a new direction for the company.</p>
-<ul class="plist"><li class="panel rv"><b>Dashboard</b><span>One place for sellers to run their shipping.</span></li><li class="panel rv"><b>Wallet</b><span>A digital wallet for sellers.</span></li><li class="panel rv"><b>Analytics</b><span>Performance data for sellers.</span></li><li class="panel rv"><b>Box</b><span>Imports from the US, China and Dubai.</span></li><li class="panel rv"><b>Capital</b><span>Lending for merchants.</span></li></ul><div class="figs two"><div class="panel fig rv" style="--d:0ms"><span class="lab">Annual revenue</span><span class="n up-count">7×</span><span class="small">over 4+ years</span></div><div class="panel fig rv" style="--d:90ms"><span class="lab">Active users</span><span class="n up-count">8×</span><span class="small">over 4+ years</span></div></div><ul class="did rv"><li>Lowered the cost of winning customers with self-serve features.</li><li>Led the Bosta rebrand, from strategy to launch.</li></ul></div>
-</section><section class="chap wrap" id="instabug">
-<div class="meta rv"><span class="n ">2017 – 2020</span><b>Instabug, now Luciq</b><span class="small">Product Manager</span></div>
-<div><h2 class="rv">Giving mobile product teams a direct line to their users.</h2><p class="copy rv">Instabug handles crash reports, performance and surveys for apps including Figma, Lyft, Verizon and PayPal. I built its line of products for product managers.</p>
-<div class="figs"><div class="panel fig rv" style="--d:0ms"><span class="lab">Apps</span><span class="n up-count">25K</span><span class="small">using the platform</span></div><div class="panel fig rv" style="--d:90ms"><span class="lab">Devices</span><span class="n up-count">4B+</span><span class="small">reached</span></div><div class="panel fig rv" style="--d:180ms"><span class="lab">Annual growth</span><span class="n up-count">3.5×</span><span class="small">in 3 years</span></div></div><ul class="did rv"><li>Grew In-App Surveys from an MVP to a key part of the Enterprise package.</li><li>Shipped Feature Requests, where users vote on what gets built.</li><li>Built the support team, open 18 hours a day, every day.</li></ul></div>
-</section><section class="chap wrap" id="teacherkit">
-<div class="meta rv"><span class="n ">2015 – 2017</span><b>ITWORX Education</b><span class="small">Product Manager</span></div>
-<div><h2 class="rv">From 3 stars to 4.9, by fixing what frustrated teachers.</h2><p class="copy rv">TeacherKit helps teachers run a classroom; MathSprint makes school math a game. Two apps became eight, and school enterprises acquired them.</p>
-<div class="panel rate rv"><span class="n"><em>3 →</em> 4.9</span><span class="stars"><svg class="off" viewBox="0 0 210 38" aria-hidden="true"><path transform="translate(0 0)" d="M19 3l4.9 10.2 11.1 1.5-8.1 7.7 2 11.1L19 28.1 9.1 33.5l2-11.1L3 14.7l11.1-1.5z"/><path transform="translate(43 0)" d="M19 3l4.9 10.2 11.1 1.5-8.1 7.7 2 11.1L19 28.1 9.1 33.5l2-11.1L3 14.7l11.1-1.5z"/><path transform="translate(86 0)" d="M19 3l4.9 10.2 11.1 1.5-8.1 7.7 2 11.1L19 28.1 9.1 33.5l2-11.1L3 14.7l11.1-1.5z"/><path transform="translate(129 0)" d="M19 3l4.9 10.2 11.1 1.5-8.1 7.7 2 11.1L19 28.1 9.1 33.5l2-11.1L3 14.7l11.1-1.5z"/><path transform="translate(172 0)" d="M19 3l4.9 10.2 11.1 1.5-8.1 7.7 2 11.1L19 28.1 9.1 33.5l2-11.1L3 14.7l11.1-1.5z"/></svg><svg class="on" viewBox="0 0 210 38" aria-hidden="true"><path transform="translate(0 0)" d="M19 3l4.9 10.2 11.1 1.5-8.1 7.7 2 11.1L19 28.1 9.1 33.5l2-11.1L3 14.7l11.1-1.5z"/><path transform="translate(43 0)" d="M19 3l4.9 10.2 11.1 1.5-8.1 7.7 2 11.1L19 28.1 9.1 33.5l2-11.1L3 14.7l11.1-1.5z"/><path transform="translate(86 0)" d="M19 3l4.9 10.2 11.1 1.5-8.1 7.7 2 11.1L19 28.1 9.1 33.5l2-11.1L3 14.7l11.1-1.5z"/><path transform="translate(129 0)" d="M19 3l4.9 10.2 11.1 1.5-8.1 7.7 2 11.1L19 28.1 9.1 33.5l2-11.1L3 14.7l11.1-1.5z"/><path transform="translate(172 0)" d="M19 3l4.9 10.2 11.1 1.5-8.1 7.7 2 11.1L19 28.1 9.1 33.5l2-11.1L3 14.7l11.1-1.5z"/></svg></span><span class="small">App Store rating</span></div><ul class="did rv"><li>Opened a public roadmap, so teachers could shape what came next.</li><li>Grew downloads abroad with localization, a help center and videos.</li></ul></div>
-</section><section class="chap wrap" id="quality">
-<div class="meta rv"><span class="n ">2007 – 2015</span><b>ITWORX</b><span class="small">Software Quality Engineer to Quality Lead</span></div>
-<div><h2 class="rv">Before I built products, I broke them for a living.</h2><p class="copy rv">I spent more than seven years testing enterprise software, moving from engineer to senior to quality lead. It’s why I think technically and care about the details users notice.</p>
-</div>
-</section><section class="sec wrap" id="how"><h2 class="rv">What I bring to a team</h2><div class="str"><div class="panel rv"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><h3>Product builder</h3><p>I’ve built products across wealth-tech, fintech, logistics, edtech, SaaS, e-commerce, bots and AI-powered features.</p><p class="proof"><b class="n">25</b><span class="small">products, from discovery to launch</span></p></div><div class="panel rv"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17c4 0 4-10 8-10s4 6 8 6"/><path d="M17 10l3 3-3 3"/></svg><h3>Design craft</h3><p>I obsess over frictionless UX and end-to-end journeys. I’ve seen that truly seamless experiences are what unlock product-led growth.</p><p class="proof"><b class="n">3 → 4.9</b><span class="small">TeacherKit’s App Store rating</span></p></div><div class="panel rv"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><h3>Business-oriented</h3><p>I work from vision and North Star down to execution, with every roadmap and decision tied to a clear, measurable outcome.</p><p class="proof"><b class="n">25×</b><span class="small">sales through Sllr in 2.5 years</span></p></div><div class="panel rv"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><h3>Customer-centric</h3><p>I work closely with customers, using their feedback and behavior to refine the product around real needs rather than assumptions.</p><p class="proof"><b class="n">18h / 7d</b><span class="small">support team I built at Instabug</span></p></div><div class="panel rv"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l1.8 5.2L19 11l-5.2 1.8L12 18l-1.8-5.2L5 11l5.2-1.8z"/><path d="M19 17v3M17.5 18.5h3"/></svg><h3>AI-native</h3><p>I learn and experiment daily, and use AI for discovery, documentation, analysis, UX writing, feedback and prototyping. I ship it in products too.</p><p class="proof"><b class="n">2</b><span class="small">AI features in the product list below</span></p></div><div class="panel rv"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 5h12l-3 4 3 4H6"/></svg><h3>Founder mindset</h3><p>I operate like a founder, caring deeply about the product, its customers and the long term. I do my best work in high-trust environments.</p><p class="proof"><b class="n">2×</b><span class="small">Awaed’s valuation in one year</span></p></div></div></section><section class="sec wrap" id="products"><h2 class="rv">25 products, from discovery to launch</h2>
-<p class="sub rv">Grouped by domain. Items marked Discovery are ideas I researched and shaped before any build.</p>
-<div class="doms"><div class="panel rv"><h3>Wealth-tech</h3><ul><li>Awaed Platform</li><li>Awaed Web</li><li>Awaed Wallet</li><li>IPO Access</li><li>Term Deposits</li><li>Copy Trading<span class=tag>Discovery</span></li><li>Social Trading<span class=tag>Discovery</span></li><li>Gold<span class=tag>Discovery</span></li><li>Private Markets<span class=tag>Discovery</span></li></ul></div><div class="panel rv"><h3>Logistics</h3><ul><li>Bosta Dashboard</li><li>Bosta Analytics</li><li>Bosta Box</li><li>Soho Mobile App</li></ul></div><div class="panel rv"><h3>SaaS</h3><ul><li>Instabug Surveys</li><li>Instabug Feature Requests</li><li>Sllr SaaS</li><li>Awaed Pro</li></ul></div><div class="panel rv"><h3>AI features</h3><ul><li>Stock fundamental analysis</li><li>Is this deal right for me?</li></ul></div><div class="panel rv"><h3>Fintech</h3><ul><li>Bosta Wallet</li><li>Bosta Capital</li></ul></div><div class="panel rv"><h3>Edtech</h3><ul><li>TeacherKit</li><li>MathSprint</li></ul></div><div class="panel rv"><h3>E-commerce</h3><ul><li>Sllr</li></ul></div><div class="panel rv"><h3>Chatbots</h3><ul><li>Sllr Chat: orders created from chats</li></ul></div></div></section>
-</div>
-<section class="contact wrap" id="contact">
-<h2>Let’s talk product.</h2>
-<p class="sub">I do my best work in high-trust teams where I can own the vision and be judged on the outcome.</p>
-<div class="btns"><a class="btn solid" href="mailto:kamelnabil@gmail.com" dir="ltr">kamelnabil@gmail.com</a><button class="btn" id="copy" data-email="kamelnabil@gmail.com" data-done="Copied"><span aria-live="polite">Copy email</span></button><a class="btn" href="https://linkedin.com/in/kamel-nabil" target="_blank" rel="noopener">LinkedIn</a></div>
-<a class="txt" href="/resume/">Read the full resume<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<section class="strengths wrap" id="strengths"><h2 class="rv">What I bring</h2><ul><li class="st on"><button aria-expanded="true" aria-controls="st0"><span>Product builder</span></button><div class="st-b" id="st0"><p>I’ve built products across wealth-tech, fintech, logistics, edtech, SaaS, <span class="nb">e-commerce</span>, bots and AI-powered features, from first discovery to launch.</p></div></li><li class="st"><button aria-expanded="false" aria-controls="st1"><span>Design craft</span></button><div class="st-b" id="st1"><p>I obsess over frictionless UX and end-to-end journeys. I’ve seen that truly seamless experiences are what unlock real product-led growth.</p></div></li><li class="st"><button aria-expanded="false" aria-controls="st2"><span>Business-oriented</span></button><div class="st-b" id="st2"><p>I work from vision and North Star down to execution, with every roadmap and decision tied to clear, measurable business outcomes.</p></div></li><li class="st"><button aria-expanded="false" aria-controls="st3"><span>Customer-centric</span></button><div class="st-b" id="st3"><p>I work closely with customers, using their feedback and behavior to refine the product around real needs rather than assumptions.</p></div></li><li class="st"><button aria-expanded="false" aria-controls="st4"><span>AI-native</span></button><div class="st-b" id="st4"><p>I learn and experiment daily, using AI for discovery, documentation, analysis, UX writing, feedback and prototyping, and building it into the products themselves.</p></div></li><li class="st"><button aria-expanded="false" aria-controls="st5"><span>Founder mindset</span></button><div class="st-b" id="st5"><p>I operate like a founder, caring deeply about the product, customers and long-term outcomes. I do my best in high-trust environments.</p></div></li></ul></section>
+<section class="products" id="products"><div class="wrap"><div class="p-h"><h2 class="rv">25 products, from discovery to launch</h2>
+<p class="rv">Eight domains, each with a small product you can try. They’re illustrations made for this page, not real screens.</p></div>
+<div class="deck"><article class="card" style="--i:0;--k:#0e5c46;--on:#fff"><div class="in"><div class="c-t"><h3>Wealth-tech</h3><p>Investing in stocks, IPOs, gold and deposits from one app.</p><ul><li>Awaed Platform</li><li>Awaed Web</li><li>Awaed Wallet</li><li>IPO Access</li><li>Term Deposits</li><li>Copy Trading <em>discovery</em></li><li>Social Trading <em>discovery</em></li><li>Gold <em>discovery</em></li><li>Private Markets <em>discovery</em></li></ul></div><div class="c-u"><div class="ui" data-ui="ipo"><p class="u-h">New listing</p>
+<p class="u-s">How many shares would you like?</p>
+<div class="step"><button data-d="-10" aria-label="Fewer shares">−</button><output class="big num">20</output><button data-d="10" aria-label="More shares">+</button></div>
+<p class="row"><span>You pay</span><span><b class="num" data-total>500</b> SAR</span></p>
+<button class="cta" data-done="Subscribed">Subscribe</button></div></div></div></article>
+<article class="card" style="--i:1;--k:#ff6b4a;--on:#1c0a05"><div class="in"><div class="c-t"><h3>Logistics</h3><p>Shipping, imports and performance data for online sellers.</p><ul><li>Bosta Dashboard</li><li>Bosta Analytics</li><li>Bosta Box</li><li>Soho Mobile App</li></ul></div><div class="c-u"><div class="ui" data-ui="ship"><p class="u-h">Order on its way</p>
+<ol class="track"><li class=on>Picked up</li><li>In transit</li><li>Out for delivery</li><li>Delivered</li></ol>
+<button class="cta" data-again="Send another">Move the parcel</button></div></div></div></article>
+<article class="card" style="--i:2;--k:#5b3df5;--on:#fff"><div class="in"><div class="c-t"><h3>SaaS</h3><p>Tools that help teams listen to users and grow on subscription.</p><ul><li>Instabug Surveys</li><li>Instabug Feature Requests</li><li>Sllr SaaS</li><li>Awaed Pro</li></ul></div><div class="c-u"><div class="ui" data-ui="vote"><p class="u-h">What should we build next?</p>
+<ul class="votes"><li><button aria-pressed="false" aria-label="Vote for Dark mode"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 7l5-5 5 5"/></svg><b class="num">41</b></button><span>Dark mode</span></li><li><button aria-pressed="false" aria-label="Vote for Offline access"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 7l5-5 5 5"/></svg><b class="num">40</b></button><span>Offline access</span></li><li><button aria-pressed="false" aria-label="Vote for Weekly summary"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 7l5-5 5 5"/></svg><b class="num">38</b></button><span>Weekly summary</span></li></ul><p class="u-s">Vote and watch the list reorder.</p></div></div></div></article>
+<article class="card" style="--i:3;--k:#17171f;--on:#fff"><div class="in"><div class="c-t"><h3>AI features</h3><p>Turning complex investment data into an answer people understand.</p><ul><li>Stock fundamental analysis</li><li>Is this deal right for me?</li></ul></div><div class="c-u"><div class="ui" data-ui="fit"><p class="u-h">Is this deal right for me?</p>
+<div class="chips" role="group" aria-label="Your goal"><button aria-pressed="true" data-fit="82" data-say="A close match. Growth is what this deal is built for.">Long-term growth</button><button aria-pressed="false" data-fit="46" data-say="A partial match. It pays out, but not often.">Regular income</button><button aria-pressed="false" data-fit="18" data-say="Probably not. The price can swing a lot.">Low risk</button></div>
+<div class="fit" aria-hidden="true"><i style="width:82%"></i></div>
+<p class="say" aria-live="polite">A close match. Growth is what this deal is built for.</p></div></div></div></article>
+<article class="card" style="--i:4;--k:#1f5fff;--on:#fff"><div class="in"><div class="c-t"><h3>Fintech</h3><p>Wallets and lending that keep a merchant’s cash moving.</p><ul><li>Bosta Wallet</li><li>Bosta Capital</li></ul></div><div class="c-u"><div class="ui" data-ui="cash"><p class="u-s">Wallet balance</p>
+<p class="bal"><output class="big num">4,850</output> EGP</p>
+<ul class="moves"><li><span>Order paid</span><span class="num">▲ 350</span></li></ul>
+<button class="cta" data-label="Cash out" data-reset="Start again">Cash out 1,000</button></div></div></div></article>
+<article class="card" style="--i:5;--k:#ffcf40;--on:#201800"><div class="in"><div class="c-t"><h3>Edtech</h3><p>Classroom management for teachers, and math that feels like play.</p><ul><li>TeacherKit</li><li>MathSprint</li></ul></div><div class="c-u"><div class="ui" data-ui="seats"><p class="u-h">Who’s here today?</p>
+<div class="seats"><button aria-pressed="true">Mona</button><button aria-pressed="false">Ali</button><button aria-pressed="false">Sara</button><button aria-pressed="true">Omar</button><button aria-pressed="false">Nour</button><button aria-pressed="false">Adam</button><button aria-pressed="false">Laila</button><button aria-pressed="false">Karim</button></div><p class="row" aria-live="polite"><span>Present</span><b class="num" dir="ltr"><span data-n>2</span> / 8</b></p></div></div></div></article>
+<article class="card" style="--i:6;--k:#b9ecd2;--on:#06281c"><div class="in"><div class="c-t"><h3>E-commerce</h3><p>An online store with payments and shipping already inside.</p><ul><li>Sllr</li></ul></div><div class="c-u"><div class="ui" data-ui="shop" style="--c:#ff6b4a"><div class="store"><p>Your store</p><div><i></i><i></i><i></i></div></div>
+<p class="row"><span>Pick a color</span><span class="sw"><button style="--c:#ff6b4a" aria-pressed="true" aria-label="Coral"></button><button style="--c:#1f6bff" aria-pressed="false" aria-label="Blue"></button><button style="--c:#0e5c46" aria-pressed="false" aria-label="Green"></button><button style="--c:#5b3df5" aria-pressed="false" aria-label="Violet"></button></span></p>
+<button class="cta" data-done="Your store is open">Open the store</button></div></div></div></article>
+<article class="card" style="--i:7;--k:#a9dcff;--on:#061f33"><div class="in"><div class="c-t"><h3>Chatbots</h3><p>Conversations that turn into orders without retyping anything.</p><ul><li>Sllr Chat: orders created from chats</li></ul></div><div class="c-u"><div class="ui chat" data-ui="chat"><p class="b them">Hi! Do you have the blue shirt in medium?</p>
+<p class="b me">Yes, we do. Shall I send it?</p><p class="b them">Yes please</p>
+<div class="b order" aria-live="polite" hidden><b>Order created</b><span>Blue shirt, medium</span></div>
+<button class="cta" data-again="Start again">Turn this chat into an order</button></div></div></div></article>
+</div></div></section>
+<section class="exp wrap" id="experience"><h2 class="rv">Where I’ve worked</h2><details class="xp" open><summary><span class="x-p">Jan 2025 – Present</span><span class="x-c">Awaed</span><span class="x-r">Head of Product</span><i aria-hidden="true"></i></summary>
+<div class="x-b"><div><p class="ctx">Saudi wealth-tech app: US and Saudi stocks, IPO access, gold, investment funds and time deposits in one platform.</p><ul class="wins"><li>3× active users</li><li>2× trading volume</li><li>2× valuation in 1 year</li><li>$2.6B pre and post-market volume</li><li>SAR 5.4M IPO subscriptions</li></ul></div><ul class="did"><li>Led Awaed’s product strategy, positioning it against local and global players in the GCC wealth-tech market</li><li>Set the roadmap for all product lines, aligned to one North Star metric</li><li>Defined the Awaed+ strategy, a premium SaaS model for revenue and retention, and led 4+ features for its subscribers</li><li>Set the Awaed 2.0 vision for scalability and AI-powered features</li><li>Launched IPO Access for the Saudi and US markets, generating SAR 5.4M in subscriptions</li><li>Led pre and post-market trading: $2.6B trading volume and a 57% increase in active users</li></ul></div></details>
+<details class="xp"><summary><span class="x-p">May 2022 – Dec 2024</span><span class="x-c">Sllr by Bosta</span><span class="x-r">Principal Product Manager</span><i aria-hidden="true"></i></summary>
+<div class="x-b"><div><p class="ctx">E-commerce platform for merchants to launch online stores with payments and shipping. Sllr Chat syncs catalogs with the Meta inbox and creates orders from chats.</p><ul class="wins"><li>25× GMV</li><li>73 → 1,004 active stores</li><li>23× shipped orders</li><li>EGP 1.1M online payments</li></ul></div><ul class="did"><li>Took Sllr from an MVP to a scaled product, growing GMV from EGP 1.28M to EGP 32.3M in 2.5 years</li><li>Grew active stores from 73 to 1,004 through product-led activation and retention loops</li><li>Shifted payments from 100% cash on delivery to EGP 1.1M in online transactions</li><li>Grew shipped orders from 2,601 to 61,310 with a 98% success rate</li><li>Led the Sllr rebrand, strategy and full execution</li></ul></div></details>
+<details class="xp"><summary><span class="x-p">Oct 2020 – Dec 2024</span><span class="x-c">Bosta</span><span class="x-r">Group Product Manager</span><i aria-hidden="true"></i></summary>
+<div class="x-b"><div><p class="ctx">Logistics company giving e-commerce sellers shipping, fulfillment, a digital wallet, analytics, capital lending and a free e-commerce platform.</p><ul class="wins"><li>7× annual revenue</li><li>8× active users</li><li>5 products launched</li></ul></div><ul class="did"><li>Launched Bosta Dashboard, Wallet, Analytics, Box (US, China and Dubai imports) and Capital (merchant lending)</li><li>Optimized customer acquisition cost through self-serve, product-led features</li><li>Part of the team that grew annual revenue 7× and active users 8× over 4+ years</li><li>Contributed to pivoting the company’s direction for a higher valuation</li><li>Led the Bosta rebrand, strategy and execution</li></ul></div></details>
+<details class="xp"><summary><span class="x-p">Aug 2017 – Apr 2020</span><span class="x-c">Luciq (formerly Instabug)</span><span class="x-r">Product Manager</span><i aria-hidden="true"></i></summary>
+<div class="x-b"><div><p class="ctx">SaaS platform for crash reporting, performance monitoring and in-app surveys, used by apps including Figma, Lyft, Verizon and PayPal.</p><ul class="wins"><li>3.5× annual growth in 3 years</li><li>25K apps</li><li>4B+ devices</li></ul></div><ul class="did"><li>Built a new line of products for product managers of mobile teams</li><li>Scaled In-App Surveys from an MVP to a key product in the Enterprise package</li><li>Shipped a new product, Feature Requests voting</li><li>Built the customer support team (18 hours, 7 days), help center, product videos and documentation</li></ul></div></details>
+<details class="xp"><summary><span class="x-p">Jan 2015 – Jul 2017</span><span class="x-c">ITWORX Education</span><span class="x-r">Product Manager</span><i aria-hidden="true"></i></summary>
+<div class="x-b"><div><p class="ctx">TeacherKit (classroom management) and MathSprint (gamified K-12 math), acquired by school enterprises.</p><ul class="wins"><li>App Store rating 3 → 4.9</li><li>2 apps scaled to 8</li></ul></div><ul class="did"><li>Raised the App Store rating from 3 to 4.9 by resolving key user frustrations</li><li>Increased feature adoption, acquisition and international downloads through a knowledge base, video library and localization</li><li>Integrated a public roadmap tool to capture feedback and influence direction</li></ul></div></details>
+<details class="xp"><summary><span class="x-p">Oct 2007 – Jan 2015</span><span class="x-c">ITWORX</span><span class="x-r">Software Quality Engineering</span><i aria-hidden="true"></i></summary>
+<div class="x-b"><div><p class="ctx">Testing across multiple enterprise projects.</p></div><ul class="did"><li>Rose from Software Quality Engineer to Senior to Quality Lead, covering test cases, test plans and quality strategy</li><li>The foundation of a technical, user-centric product mindset</li></ul></div></details>
 </section>
+</div>
+
+<section class="contact" id="contact"><div class="wrap">
+<h2>Let’s talk product.</h2>
+<a class="mail" href="mailto:kamelnabil@gmail.com" dir="ltr">kamelnabil@gmail.com</a>
+<div class="btns"><button class="btn" id="copy" data-email="kamelnabil@gmail.com" data-done="Copied"><span aria-live="polite">Copy email</span></button><a class="btn" href="https://linkedin.com/in/kamel-nabil" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="/resume/">Full resume</a></div>
+</div></section>
 </main>
-<footer><div class="wrap small"><span>Kamel Nabil · Head of Product</span><span>Cairo, Egypt</span></div></footer>
+<footer><div class="wrap"><span>Kamel Nabil · Cairo, Egypt</span><a class="ln" href="/interactive-resume/" hreflang="en">Interactive resume, original version</a></div></footer>
 <script src="/assets/site.js" defer></script>
 <script src="https://kamelnabil.com/notify.js" defer></script>
 </body>
