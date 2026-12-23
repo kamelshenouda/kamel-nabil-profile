@@ -293,9 +293,9 @@ def home():
 <div class="field"><canvas id="field" role="img" aria-label="{t(('Dot chart: active stores grew from 73 to 1,004', 'رسم نقطي: ارتفع عدد المتاجر النشطة من 73 إلى 1,004'))}"></canvas></div>
 </div></section>
 <div class="wrap after"><div class="figs">'''
-    h += fig(('Sales through Sllr (GMV)', 'المبيعات عبر Sllr'), (f'£1.28M {arrow} £32.3M', f'1.28 {arrow} 32.3'), ('25× in 2.5 years', 'مليون جنيه، 25× في عامين ونصف'), 'move')
+    h += fig(('Sales through Sllr (GMV)', 'المبيعات عبر Sllr'), (f'<span class="cur">EGP</span> 1.28M {arrow} 32.3M', f'1.28 {arrow} 32.3'), ('25× in 2.5 years', 'مليون جنيه مصري، 25× في عامين ونصف'), 'move')
     h += fig(('Orders shipped', 'الطلبات المشحونة'), f'2,601 {arrow} 61,310', ('23×, with a 98% success rate', '23×، بنسبة نجاح 98%'), 'move', 90)
-    h += fig(('Online payments', 'المدفوعات الإلكترونية'), (f'0 {arrow} £1.1M', f'0 {arrow} 1.1'), ('from 100% cash on delivery', 'مليون جنيه، بعد الدفع نقدًا بالكامل'), 'move', 180)
+    h += fig(('Online payments', 'المدفوعات الإلكترونية'), (f'<span class="cur">EGP</span> 0 {arrow} 1.1M', f'0 {arrow} 1.1'), ('from 100% cash on delivery', 'مليون جنيه مصري، بعد الدفع نقدًا بالكامل'), 'move', 180)
     h += '</div>' + did([('Built activation and retention into the product, so growth came from using it.', 'بنيت التفعيل والاحتفاظ داخل المنتج، فجاء النمو من استخدامه.'),
                          ('Led the rebrand, from strategy to launch.', 'قدت إعادة بناء الهوية، من الاستراتيجية حتى الإطلاق.')]) + '</div>'
 
@@ -371,10 +371,10 @@ JOBS = [
       ('Led pre and post-market trading: $2.6B trading volume and a 57% increase in active users', 'قدت التداول قبل السوق وبعده: 2.6 مليار دولار حجم تداول وزيادة 57% في المستخدمين النشطين')]),
     (('Principal Product Manager', 'مدير منتجات رئيسي'), ('Sllr by Bosta', 'Sllr من بوسطة'), ('May 2022 – Dec 2024', 'مايو 2022 – ديسمبر 2024'),
      ('E-commerce platform for merchants to launch online stores with payments and shipping. Sllr Chat syncs catalogs with the Meta inbox and creates orders from chats.', 'منصة تجارة إلكترونية تتيح للتجار إطلاق متاجرهم بالدفع والشحن. ويربط Sllr Chat قوائم المنتجات بصندوق رسائل Meta وينشئ الطلبات من المحادثات.'),
-     [('25× GMV', '25× إجمالي المبيعات'), ('73 → 1,004 active stores', 'من 73 إلى 1,004 متاجر نشطة'), ('23× shipped orders', '23× الطلبات المشحونة'), ('£1.1M online payments', '1.1 مليون جنيه مدفوعات إلكترونية')],
-     [('Took Sllr from an MVP to a scaled product, growing GMV from £1.28M to £32.3M in 2.5 years', 'أخذت Sllr من نسخة أولية إلى منتج واسع الانتشار، ونمت المبيعات من 1.28 إلى 32.3 مليون جنيه في عامين ونصف'),
+     [('25× GMV', '25× إجمالي المبيعات'), ('73 → 1,004 active stores', 'من 73 إلى 1,004 متاجر نشطة'), ('23× shipped orders', '23× الطلبات المشحونة'), ('EGP 1.1M online payments', '1.1 مليون جنيه مصري مدفوعات إلكترونية')],
+     [('Took Sllr from an MVP to a scaled product, growing GMV from EGP 1.28M to EGP 32.3M in 2.5 years', 'أخذت Sllr من نسخة أولية إلى منتج واسع الانتشار، ونمت المبيعات من 1.28 إلى 32.3 مليون جنيه مصري في عامين ونصف'),
       ('Grew active stores from 73 to 1,004 through product-led activation and retention loops', 'رفعت المتاجر النشطة من 73 إلى 1,004 عبر حلقات تفعيل واحتفاظ يقودها المنتج'),
-      ('Shifted payments from 100% cash on delivery to £1.1M in online transactions', 'حوّلت المدفوعات من الدفع نقدًا بالكامل إلى 1.1 مليون جنيه إلكترونيًا'),
+      ('Shifted payments from 100% cash on delivery to EGP 1.1M in online transactions', 'حوّلت المدفوعات من الدفع نقدًا بالكامل إلى 1.1 مليون جنيه مصري إلكترونيًا'),
       ('Grew shipped orders from 2,601 to 61,310 with a 98% success rate', 'رفعت الطلبات المشحونة من 2,601 إلى 61,310 بنسبة نجاح 98%'),
       ('Led the Sllr rebrand, strategy and full execution', 'قدت إعادة بناء هوية Sllr، استراتيجيةً وتنفيذًا')]),
     (('Group Product Manager', 'مدير مجموعة منتجات'), ('Bosta', 'بوسطة'), ('Oct 2020 – Dec 2024', 'أكتوبر 2020 – ديسمبر 2024'),
