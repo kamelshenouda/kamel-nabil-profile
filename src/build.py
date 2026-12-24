@@ -241,7 +241,7 @@ def cases():
          (('Give investors more ways in', 'أبواب أكثر أمام المستثمر'), ('Launched IPO Access for Saudi and US markets, and led trading before and after market hours.', 'أطلقت الاكتتابات في السوقين السعودي والأمريكي، وقدت إطلاق التداول قبل السوق وبعده.')),
          (('Set up what comes next', 'التجهيز لما هو قادم'), ('Defined Awaed+, a premium subscription aimed at revenue and retention, and the Awaed 2.0 vision for scale and AI-powered features.', 'وضعت استراتيجية عوائد+، اشتراك مدفوع هدفه زيادة الإيرادات والاحتفاظ بالعملاء، ورؤية عوائد 2.0 للتوسع ومزايا الذكاء الاصطناعي.'))],
         star, figs([('3×', ('active users', 'المستخدمون النشطون')), ('2×', ('trading volume', 'حجم التداول')),
-                    (('$2.6B', unit('2.6', 'مليار دولار')), ('traded before and after market hours, with active users up 57%', 'تداولات قبل السوق وبعده، مع زيادة 57% في المستخدمين النشطين')),
+                    (('SAR 5B', unit('5', 'مليار ر.س')), ('traded before and after market hours, with active users up 57%', 'تداولات قبل السوق وبعده، مع زيادة 57% في المستخدمين النشطين')),
                     ((cur('SAR') + ' 5.4M', unit('5.4', 'مليون ر.س')), ('subscribed through IPO Access', 'اكتتابات عبر التطبيق'))]) + f'<p class="copy after rv">{t(("The company’s valuation doubled in one year.", "وتضاعف تقييم الشركة خلال عام واحد."))}</p>')
 
     rate = f'<div class="panel rate rv"><span class="ba">{n("3", "was")}<span class="to" aria-hidden="true">{ARROW}</span><span class="sr">{t(("to", "إلى"))}</span>{n("4.9")}</span><span class="stars">{stars("off")}{stars("on")}</span><span class="small">{t(("App Store rating", "التقييم على App Store"))}</span></div>'
@@ -343,13 +343,13 @@ def home():
 JOBS = [
     (('Head of Product', 'رئيس المنتج'), ('Awaed · Riyadh, Saudi Arabia', 'عوائد · الرياض، السعودية'), ('Jan 2025 – Present', 'يناير 2025 – الآن'),
      ('Saudi wealth-tech app: US and Saudi stocks, IPO access, gold, investment funds and time deposits in one platform.', 'تطبيق سعودي لتقنية الثروات: أسهم أمريكية وسعودية واكتتابات وذهب وصناديق استثمار وودائع لأجل في منصة واحدة.'),
-     [('3× active users', '3× المستخدمون النشطون'), ('2× trading volume', '2× حجم التداول'), ('2× valuation in 1 year', '2× التقييم في عام'), ('$2.6B pre and post-market volume', '2.6 مليار دولار تداول قبل السوق وبعده'), ('SAR 5.4M IPO subscriptions', '5.4 مليون ر.س اكتتابات')],
+     [('3× active users', '3× المستخدمون النشطون'), ('2× trading volume', '2× حجم التداول'), ('2× valuation in 1 year', '2× التقييم في عام'), ('SAR 5B pre and post-market volume', '5 مليار ر.س تداول قبل السوق وبعده'), ('SAR 5.4M IPO subscriptions', '5.4 مليون ر.س اكتتابات')],
      [('Led Awaed’s product strategy, positioning it against local and global players in the GCC wealth-tech market', 'قدت استراتيجية المنتج، وحددت موقع عوائد بين المنافسين المحليين والعالميين في سوق الاستثمار الخليجي'),
       ('Set the roadmap for all product lines, aligned to one North Star metric', 'وضعت خارطة طريق واحدة لكل المنتجات، يقودها مقياس واحد'),
       ('Defined the Awaed+ strategy, a premium SaaS model for revenue and retention, and led 4+ features for its subscribers', 'وضعت استراتيجية عوائد+، اشتراك مدفوع هدفه زيادة الإيرادات والاحتفاظ بالعملاء، وقدت أكثر من 4 مزايا لمشتركيه'),
       ('Set the Awaed 2.0 vision for scalability and AI-powered features', 'رسمت رؤية عوائد 2.0: منصة تتحمل النمو، وفيها مزايا بالذكاء الاصطناعي'),
       ('Launched IPO Access for the Saudi and US markets, generating SAR 5.4M in subscriptions', 'أطلقت الاكتتابات الأولية للسوقين السعودي والأمريكي، بقيمة 5.4 مليون ر.س'),
-      ('Led pre and post-market trading: $2.6B trading volume and a 57% increase in active users', 'قدت إطلاق التداول قبل السوق وبعده: 2.6 مليار دولار تداولات، و57% زيادة في المستخدمين النشطين')]),
+      ('Led pre and post-market trading: SAR 5B trading volume and a 57% increase in active users', 'قدت إطلاق التداول قبل السوق وبعده: 5 مليار ر.س تداولات، و57% زيادة في المستخدمين النشطين')]),
     (('Principal Product Manager', 'مدير منتجات رئيسي'), ('Sllr by Bosta', 'Sllr من بوسطة'), ('May 2022 – Dec 2024', 'مايو 2022 – ديسمبر 2024'),
      ('E-commerce platform for merchants to launch online stores with payments and shipping. Sllr Chat syncs catalogs with the Meta inbox and creates orders from chats.', 'منصة تجارة إلكترونية تتيح للتجار إطلاق متاجرهم بالدفع والشحن. ويربط Sllr Chat قوائم المنتجات بصندوق رسائل Meta وينشئ الطلبات من المحادثات.'),
      [('25× GMV', '25× إجمالي المبيعات'), ('73 → 1,004 active stores', 'من 73 إلى 1,004 متاجر نشطة'), ('23× shipped orders', '23× الطلبات المشحونة'), ('EGP 1.1M online payments', '1.1 مليون جنيه مصري مدفوعات إلكترونية')],
