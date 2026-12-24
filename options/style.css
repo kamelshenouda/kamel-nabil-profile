@@ -56,7 +56,7 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 .nav{height:64px}.nav nav{display:none}.nav .pill{min-height:44px;padding:0 20px}
 .hero{height:auto;min-height:0;max-height:none;display:flex;flex-direction:column;gap:22px;padding:78px var(--g) 26px}
 .hero h1{align-self:stretch;font-size:clamp(36px,11.4vw,76px);line-height:1.04}
-.me{height:auto;aspect-ratio:1/.86;max-height:52svh;object-position:46% 0;margin-top:.5vw}
+.me{height:auto;aspect-ratio:1/.86;max-height:48svh;object-position:46% 0;margin-top:.5vw}
 .base{gap:20px;grid-template-columns:minmax(0,1fr)}.time{justify-self:stretch}.time>div{justify-content:space-between}.time button,.time a{padding:0 clamp(6px,2.4vw,12px);flex:1 1 auto;justify-content:center}
 .short{padding:84px 0 60px}.short li{grid-template-columns:1fr;gap:3px;padding:13px 0}.short strong{margin-top:4px}
 .career article{grid-template-columns:1fr;gap:26px}.js.move .chs article{inset:64px 0 130px;gap:26px}.js.move .fig{order:-1}.js.move .fig b{max-width:none}.fig b{font-size:20vw}.fig b.sm{font-size:9vw}.fig b.md{font-size:14.6vw}.fig b.lg{font-size:36vw}
@@ -68,3 +68,15 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 .nav{gap:22px}.str em{font-weight:300}
 @media(max-width:900px){.nav{gap:10px}.mode{width:44px;height:44px}}
 @media(max-width:350px){.time{font-size:16px}}
+/* How I build with AI */
+.ai{--hair:rgba(255,255,255,.2);background:var(--end);color:var(--endt);padding:clamp(90px,10vw,170px) 0}
+.ai h3,.rule{font-family:Sora,sans-serif;font-weight:600;letter-spacing:-.045em;text-wrap:balance}
+.ai h2{font-size:clamp(38px,5.6vw,92px);line-height:1.02;margin-bottom:clamp(44px,6vw,96px)}
+.sys{display:grid;grid-template-columns:1fr 1fr;gap:26px 6vw}.sys h3{font-size:clamp(28px,3.3vw,54px);line-height:1.12}.sys p{max-width:31em}.sys p+p{margin-top:1em}
+.hit mark{background:var(--lime);color:#1a1a1a;padding:.12em .4em .16em;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.75}
+.who2{display:grid;grid-template-columns:1fr 1fr;gap:44px 6vw;margin-top:clamp(56px,7vw,110px)}.who2 h3{font-size:clamp(20px,1.7vw,26px);letter-spacing:-.03em;color:var(--lime);margin-bottom:14px}.its h3{color:#a5a5a5}
+.who2 ul{list-style:none;padding:0}.who2 li{border-top:1px solid var(--hair);padding:15px 0}.its li{color:#c4c4c4}
+.rule{font-size:clamp(38px,7.2vw,122px);line-height:1.04;letter-spacing:-.06em;margin:clamp(70px,9vw,150px) 0}
+.ai dl{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 4vw}.ai dl>div{border-top:1px solid var(--hair);padding-top:20px}.ai dt{font-size:clamp(23px,1.9vw,30px);letter-spacing:-.035em;margin-bottom:10px}
+.str em a{white-space:nowrap}.also{margin-top:22px;max-width:44em}
+@media(max-width:900px){.sys,.who2,.ai dl{grid-template-columns:minmax(0,1fr)}}
