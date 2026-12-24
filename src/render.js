@@ -5,15 +5,18 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2' };
 
-// The link preview is the hero itself, without navigation or controls.
-const OG = `*{animation:none!important;transition:none!important}.nav,.time,.cap,.skip{display:none!important}
-.hero .wrap{min-height:630px!important;padding-inline:56px!important;grid-template-columns:1.12fr 1fr!important;gap:0!important}.h-t{padding-block:0!important}
-.stage{height:630px!important;margin:0!important;--B:28px!important;--D:310px!important;--tk:64px!important}.tok span{display:none!important}
-h1{font-size:74px!important}[lang=ar] h1{font-size:70px!important}.lead{font-size:24px!important;margin-bottom:0!important}`;
+const og = (ar) => `<!doctype html><html lang="${ar ? 'ar' : 'en'}" dir="${ar ? 'rtl' : 'ltr'}"><link rel="stylesheet" href="/assets/site.css"><style>
+body{width:1200px;height:630px;min-height:0;display:grid;grid-template-columns:1fr 430px;gap:56px;padding:64px;align-items:center;overflow:hidden}
+h1{font-size:${ar ? 56 : 54}px!important}.lab{font-size:${ar ? 22 : 16}px!important;margin-bottom:22px}
+p.s{font-size:27px;color:var(--sub);margin-top:26px}img{width:430px;height:502px;object-fit:cover;object-position:50% 20%;border-radius:12px;border:1px solid var(--line)}</style>
+<body><div><p class="lab">${ar ? 'كامل نبيل · رئيس المنتج في عوائد' : 'Kamel Nabil · Head of Product, Awaed'}</p>
+<h1>${ar ? 'آخذ المنتجات من نسختها الأولى إلى نموٍّ حقيقي.' : 'I take products from first version to real growth.'}</h1>
+<p class="s">${ar ? '25 منتجًا، من الاستكشاف إلى الإطلاق' : '25 products, from discovery to launch'}</p></div><img src="/assets/kamel-1000.webp"></body></html>`;
 
 (async () => {
   const server = http.createServer((req, res) => {
     const url = req.url.split('?')[0];
+    if (url === '/og-en' || url === '/og-ar') { res.setHeader('content-type', 'text/html; charset=utf-8'); return res.end(og(url === '/og-ar')); }
     const file = path.join(ROOT, url.endsWith('/') ? url + 'index.html' : url);
     fs.readFile(file, (err, body) => {
       if (err) { res.statusCode = 404; return res.end(); }
@@ -32,11 +35,8 @@ h1{font-size:74px!important}[lang=ar] h1{font-size:70px!important}.lead{font-siz
   await Promise.all([
     ...[['/resume/', 'Kamel-Nabil-Resume.pdf'], ['/ar/resume/', 'Kamel-Nabil-Resume-AR.pdf']].map(async ([u, f]) =>
       (await open(u, 900, 1200)).pdf({ path: out(f), preferCSSPageSize: true, printBackground: true, tagged: true })),
-    ...[['/', 'og.jpg'], ['/ar/', 'og-ar.jpg']].map(async ([u, f]) => {
-      const page = await open(u, 1200, 630);
-      await page.addStyleTag({ content: OG });
-      await page.screenshot({ path: out(f), type: 'jpeg', quality: 88 });
-    }),
+    ...[['/og-en', 'og.jpg'], ['/og-ar', 'og-ar.jpg']].map(async ([u, f]) =>
+      (await open(u, 1200, 630)).screenshot({ path: out(f), type: 'jpeg', quality: 88 })),
     ...[[32, 'favicon-32.png'], [180, 'apple-touch-icon.png']].map(async ([s, f]) => {
       const page = await browser.newPage({ viewport: { width: s, height: s } });
       await page.setContent(`<style>*{margin:0}svg{display:block;width:${s}px;height:${s}px}</style>${fs.readFileSync(out('favicon.svg'), 'utf8')}`);

@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /profile.html
 Disallow: /azad/
+Disallow: /playground/
 
 Sitemap: https://kamelnabil.com/sitemap.xml
