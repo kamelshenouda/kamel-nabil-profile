@@ -3,5 +3,6 @@ Allow: /
 Disallow: /profile.html
 Disallow: /azad/
 Disallow: /playground/
+Disallow: /options/
 
 Sitemap: https://kamelnabil.com/sitemap.xml

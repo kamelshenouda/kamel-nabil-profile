@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Option A: Your product…</title><link rel="stylesheet" href="base.css">
+<style>
+body{--bg:#b9ecd3;--ink:#04281c;background:var(--bg);color:var(--ink);font:400 18px/1.5 Host,sans-serif;transition:background .6s,color .4s}
+.w{width:min(1280px,100% - 64px);margin:auto}
+nav{display:flex;gap:28px;align-items:center;height:76px;font-weight:500;font-size:16px}nav b{font-weight:600;margin-inline-end:auto}nav a{text-decoration:none}
+nav .go{background:var(--ink);color:var(--bg);padding:11px 22px;border-radius:99px}
+.hero{display:grid;grid-template-columns:1.12fr .88fr;gap:40px;min-height:calc(100svh - 76px);align-items:center;padding-bottom:40px}
+h1{font-weight:500;font-size:clamp(20px,1.7vw,24px);letter-spacing:-.01em;margin-bottom:14px}
+.needs button{display:block;width:100%;font-size:clamp(29px,3.75vw,54px);line-height:1.1;letter-spacing:-.04em;font-weight:500;padding:9px 0;opacity:.36;transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.needs button:hover{opacity:.7}.needs [aria-pressed=true]{opacity:1;transform:translateX(10px)}
+.who{display:flex;gap:14px;align-items:center;margin-top:34px;font-size:17px;max-width:33em}
+.time{display:inline-flex;gap:4px;margin-top:26px;padding:5px;border-radius:99px;background:color-mix(in srgb,var(--ink) 12%,transparent);font-weight:500;font-size:16px}.time a{padding:11px 20px;border-radius:99px;text-decoration:none}.time .on{background:var(--ink);color:var(--bg)}
+.stage{position:relative;height:640px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.stage::before{content:"";position:absolute;top:24px;width:330px;height:330px;border-radius:50%;background:var(--ink);opacity:.14}
+.me{position:absolute;top:6px;width:330px;height:348px;object-fit:cover;object-position:50% 0;border-radius:0 0 165px 165px}
+.stage .card{position:relative;width:min(400px,100%);animation:up .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(36px);opacity:0}}
+.cap{margin-top:16px;font-size:16px;text-align:center}
+.ans{background:#fff;color:#15161a;padding:88px 0 96px;border-radius:36px 36px 0 0}
+.ans .g{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.ans h2{font-weight:500;font-size:clamp(34px,4.2vw,60px);line-height:1.05;letter-spacing:-.04em}
+.ans p.l{font-size:20px;color:#50535d;margin-top:20px;max-width:27em}
+.big{font-size:clamp(52px,7.4vw,108px);letter-spacing:-.06em;line-height:1;font-weight:500;white-space:nowrap}.big i{font-style:normal;opacity:.35}
+.ans li{padding:18px 0;border-top:1px solid #dcdfe6;font-size:21px;letter-spacing:-.01em}
+.ans ol{margin-top:34px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:900px){.w{width:calc(100% - 40px)}nav a:not(.go){display:none}nav{height:66px}.hero{grid-template-columns:1fr;gap:20px;min-height:0}.needs button{font-size:28px;padding:7px 0}.needs [aria-pressed=true]{transform:none}.who{margin-top:16px;font-size:16px}h1{margin:4px 0}.hero>div:first-child{display:contents}.who{order:2;margin:0}.time{order:3;margin:0 0 24px;justify-self:start}.stage{order:1}.hero{gap:10px!important}
+.needs{margin-bottom:6px}.stage{height:auto;padding-top:128px}.stage::before,.me{width:150px}.stage::before{height:150px;top:8px}.me{height:158px;top:0}.ans .g{grid-template-columns:1fr;gap:36px}.ans{padding:56px 0}}
+</style>
+<div class="w"><nav><b>Kamel Nabil</b><a href="#ans">Work</a><a href="/resume/">Resume</a><a class="go" href="mailto:kamelnabil@gmail.com">Email me</a></nav>
+<section class="hero"><div><h1>Tell me about your product. It…</h1><div class="needs" role="group" aria-label="What your product needs"></div>
+<p class="who">I’m Kamel Nabil, Head of Product at Awaed. Pick the one that sounds familiar, and I’ll show you how I handled it.</p><div class="time"><a href="c.html#s0">30 seconds</a><a href="#ans" class="on">3 minutes</a><a href="/resume/">Full resume</a></div></div>
+<div class="stage"><img class="me" src="/playground/assets/kamel-cutout-760.webp" alt="Kamel Nabil"><div id="ui"></div><p class="cap" id="cap" aria-live="polite"></p></div></section></div>
+<section class="ans" id="ans"><div class="w g"><div><h2 id="t"></h2><p class="l" id="l"></p></div><div><div class="big" id="n"></div><p id="u" style="font-size:20px;margin-top:10px"></p><ol id="d"></ol></div></div></section>
+<script>
+var ill='<p class="ill">Illustration</p>',$=function(i){return document.getElementById(i)};
+var D=[
+{q:'has to grow past version one.',b:'#b9ecd3',k:'#04281c',c:'Sllr, a store builder for merchants',t:'Sllr was an MVP. I made it a product merchants grow with.',l:'It started with 73 active stores and every order paid in cash. I led it from there to scale, and led its rebrand.',n:'<i>73 →</i> 1,004',u:'active stores',d:['Built activation and retention into the product','Turned chats into orders with Sllr Chat','Added online payments to a cash-only product'],
+ h:'<div class="h">Mona’s store</div><p class="msg">Do you have the blue shirt?</p><p class="msg mine">Yes! Which size?</p><div class="pills" data-next="<p class=\'msg\'>Medium, please</p><div class=\'ok\'><span>Order created</span><span>Blue shirt, M</span></div>"><button>Small</button><button>Medium</button><button>Large</button></div>'},
+{q:'is frustrating its users.',b:'#ffcf40',k:'#221a00',c:'TeacherKit, an app for running a classroom',t:'Teachers were frustrated. I fixed what frustrated them.',l:'TeacherKit had a rating of 3 on the App Store. I was the product manager who had to change that.',n:'<i>3 →</i> 4.9',u:'App Store rating',d:['Resolved the key things that frustrated users','Opened a public roadmap to collect feedback','Added a knowledge base, videos and localization'],
+ h:'<div class="h">Who’s here today?<small id="cnt">0 of 12</small></div><div id="seats" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px"></div>'},
+{q:'has outgrown its first idea.',b:'#ff7350',k:'#250a02',c:'Bosta, delivery for online sellers',t:'Bosta delivered parcels. We built the business around them.',l:'I led five product launches around delivery, and the rebrand that went with them.',n:'5',u:'products launched around one service',d:['Dashboard, Wallet and Analytics for running a shop','Box for imports from the US, China and Dubai','Capital for lending to merchants'],
+ h:'<div class="h">Everything around the parcel</div><div class="pills" id="tiles"><button>Dashboard</button><button>Wallet</button><button>Analytics</button><button>Box</button><button>Capital</button></div><p class="ok" id="ex" style="margin-top:14px">One place to run shipping</p>'},
+{q:'needs one plan for many products.',b:'#0f5d47',k:'#eafff6',c:'Awaed, a Saudi investing app',t:'Many investment products. One roadmap.',l:'At Awaed I set product strategy and one roadmap for every product line, all aligned to the same North Star.',n:'3×',u:'active users, with twice the trading volume',d:['One North Star metric across every product line','IPO Access for the Saudi and US markets','Trading before and after market hours'],
+ h:'<div class="h">New listing<small>IPO Access</small></div><div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0 18px"><button class="cta" style="width:48px" data-s="-10" aria-label="Fewer">−</button><b id="sh" style="font-size:48px;font-weight:500;letter-spacing:-.04em">20</b><button class="cta" style="width:48px" data-s="10" aria-label="More">+</button></div><button class="cta">Subscribe</button>'},
+{q:'needs a new product line.',b:'#8d78ff',k:'#120636',c:'Instabug, now Luciq, tools for mobile teams',t:'Instabug served developers. I built for product managers.',l:'A new line of products that let mobile teams ask their users and hear back.',n:'<i>MVP →</i> Enterprise',u:'In-App Surveys became a key part of the top package',d:['Took In-App Surveys beyond its MVP','Shipped Feature Requests, where users vote','Built the support team, help center and videos'],
+ h:'<div class="h">What should we build next?</div><div id="v"></div>'}];
+var N=document.querySelector('.needs'),used=false;
+D.forEach(function(d,i){var b=document.createElement('button');b.textContent=d.q;b.onclick=function(){used=true;set(i)};N.append(b)});
+function set(i){var d=D[i],s=document.body.style;s.setProperty('--bg',d.b);s.setProperty('--ink',d.k);[].forEach.call(N.children,function(b,k){b.setAttribute('aria-pressed',k==i)});
+$('ui').innerHTML='<div class="card">'+d.h+ill+'</div>';$('ui').style.cssText='width:100%;display:grid;place-items:center';$('cap').textContent=d.c;$('t').textContent=d.t;$('l').textContent=d.l;$('n').innerHTML=d.n;$('n').style.fontSize=i==4?'clamp(38px,4.6vw,66px)':'';$('u').textContent=d.u;$('d').innerHTML=d.d.map(function(x){return'<li>'+x+'</li>'}).join('');
+var p=document.querySelector('[data-next]');if(p)p.onclick=function(e){if(e.target.tagName=='BUTTON')p.outerHTML=p.dataset.next.replace('Medium',e.target.textContent).replace(', M',', '+e.target.textContent[0])};
+if($('seats'))for(var k=0;k<12;k++){var b=document.createElement('button');b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Student '+(k+1));b.style.cssText='height:48px;border-radius:12px;background:#eef0f4;transition:.2s';b.onclick=function(){var o=this.getAttribute('aria-pressed')!='true';this.setAttribute('aria-pressed',o);this.style.background=o?'#ffcf40':'#eef0f4';$('cnt').textContent=$('seats').querySelectorAll('[aria-pressed=true]').length+' of 12'};$('seats').append(b);if([0,1,2,5,6,9].includes(k))b.click()}
+if($('tiles'))[].forEach.call($('tiles').children,function(b,k){b.onclick=function(){$('ex').textContent=['One place to run shipping','A digital wallet for sellers','Performance data for sellers','Imports from the US, China and Dubai','Lending for merchants'][k]}});
+document.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){$('sh').textContent=Math.max(10,+$('sh').textContent+ +b.dataset.s)}});
+if($('v')){var v=[['Dark mode',41],['Weekly summary',41],['Offline access',40]];(function r(){$('v').innerHTML='';v.sort(function(a,b){return b[1]-a[1]}).forEach(function(x){var b=document.createElement('button');b.style.cssText='display:flex;justify-content:space-between;width:100%;padding:14px;border-radius:12px;background:#eef0f4;margin-bottom:8px;font-weight:500';b.innerHTML='<span>'+x[0]+'</span><b>▲ '+x[1]+'</b>';b.onclick=function(){x[1]++;r()};$('v').append(b)})})()}}
+set(Math.max(0,+location.hash.slice(1)||0));
+</script></html>

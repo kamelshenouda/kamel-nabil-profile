@@ -1,0 +1,15 @@
+@font-face{font-family:Host;font-weight:300 700;font-display:swap;src:url(/playground/assets/fonts/host-latin.woff2) format("woff2")}
+@font-face{font-family:Sora;font-weight:600;font-display:swap;src:url(/assets/fonts/sora.woff2) format("woff2")}
+@font-face{font-family:Outfit;font-weight:300;font-display:swap;src:url(/assets/fonts/outfit.woff2) format("woff2")}
+html{overflow-x:clip}*{box-sizing:border-box;margin:0}body{-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:start}
+a{color:inherit}ul,ol{list-style:none;padding:0}[hidden]{display:none!important}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.card{background:#fff;color:#15161a;border-radius:20px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.2);font:400 15px/1.45 Host,sans-serif}
+.card .h{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:16px;margin-bottom:14px}
+.card small{color:#666a75;font-size:13px}
+.cta{display:block;width:100%;min-height:48px;border-radius:12px;background:#15161a;color:#fff;text-align:center;font-weight:600}
+.msg{width:fit-content;max-width:85%;padding:10px 14px;border-radius:14px;background:#eef0f4;margin-bottom:8px}.msg.mine{margin-inline-start:auto;background:#1f5eff;color:#fff}
+.pills{display:flex;gap:8px;flex-wrap:wrap}.pills button{min-height:44px;padding:8px 16px;border-radius:99px;background:#eef0f4;font-weight:500}
+.ok{display:flex;justify-content:space-between;background:#d9f7e6;border-radius:12px;padding:12px 14px;font-weight:600}
+.ill{margin-top:12px;text-align:center;font-size:12px;color:#666a75}
